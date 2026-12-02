@@ -34,7 +34,7 @@
 </section>
 
 <!-- c-places : reference structure -->
-<section class="c-places" data-header-color="light">
+<section class="c-places" id="care-areas" data-header-color="light">
   <div class="title">
     <span class="-lrg line-1" string-split>Explore</span>
     <span class="-lrg line-2" string-split>Care Areas</span>
@@ -141,52 +141,47 @@
 </div>
 
 <!-- c-updates : reference structure -->
-<section class="c-updates">
-  <div class="-w figure-holder">
-    <span class="title -lrg" string-split string-parallax>Updates</span>
-    <span class="subtitle -h5 -m-h6" string-parallax>Now Welcoming</span>
-    <div class="figure-sequence f-s-1" id="updSeq1">
-      <figure class="-fit" string-sequence><img string-lazy="images/clinic/core.jpg" alt=""></figure>
-      <figure class="-fit" string-sequence><img string-lazy="images/clinic/sports.jpg" alt=""></figure>
-      <figure class="-fit" string-sequence><img string-lazy="images/clinic/consult.jpg" alt=""></figure>
-      <figure class="-fit" string-sequence><img string-lazy="images/clinic/questions.jpg" alt=""></figure>
-      <figure class="-fit" string-sequence><img string-lazy="images/clinic/recovery.jpg" alt=""></figure>
-      <div class="prev-icon arrow"></div>
-    </div>
-    <div class="figure-sequence f-s-2">
-      <figure class="-fit" string-sequence><img string-lazy="images/clinic/sports.jpg" alt=""></figure>
-      <figure class="-fit" string-sequence><img string-lazy="images/clinic/consult.jpg" alt=""></figure>
-      <figure class="-fit" string-sequence><img string-lazy="images/clinic/questions.jpg" alt=""></figure>
-      <figure class="-fit" string-sequence><img string-lazy="images/clinic/recovery.jpg" alt=""></figure>
-      <figure class="-fit" string-sequence><img string-lazy="images/clinic/core.jpg" alt=""></figure>
-    </div>
-    <div class="figure-sequence f-s-3">
-      <figure class="-fit" string-sequence><img string-lazy="images/clinic/consult.jpg" alt=""></figure>
-      <figure class="-fit" string-sequence><img string-lazy="images/clinic/questions.jpg" alt=""></figure>
-      <figure class="-fit" string-sequence><img string-lazy="images/clinic/recovery.jpg" alt=""></figure>
-      <figure class="-fit" string-sequence><img string-lazy="images/clinic/core.jpg" alt=""></figure>
-      <figure class="-fit" string-sequence><img string-lazy="images/clinic/sports.jpg" alt=""></figure>
-      <div class="next-icon arrow"></div>
-    </div>
-    <span class="update-status u-s-1 -hm -m-hp"><span string-split>Clinic news</span></span>
-    <span class="update-title u-t-1 -m -up -m-h6"><span string-split>Doors Open – November 6</span></span>
-    <p class="update-caption u-c-1 -mm -m-m"><span string-split>Stay Well has opened in Seaton, North Pickering, and is now welcoming new patients.</span></p>
-    <div class="update-button u-b-1"></div>
-    <span class="update-status u-s-2 -hm -m-hp"><span string-split>Now welcoming</span></span>
-    <span class="update-title u-t-2 -m -up -m-h6"><span string-split>New Patients – Book Today</span></span>
-    <p class="update-caption u-c-2 -mm -m-m"><span string-split>Assessments are now booking. Reach us on WhatsApp at +1 647 891 5272.</span></p>
-    <div class="update-button u-b-2"></div>
-    <span class="update-status u-s-3 -hm -m-hp"><span string-split>Your first visit</span></span>
-    <span class="update-title u-t-3 -m -up -m-h6"><span string-split>Assessments – Now Booking</span></span>
-    <p class="update-caption u-c-3 -mm -m-m"><span string-split>Your first visit is an assessment and a plan built with you. Conditions are being refined prior to use.</span></p>
-    <div class="update-button u-b-3"></div>
-    <nav class="sequence-nav -hm" id="updNav">
-      <span class="num"><span>1</span></span>
-      <span class="num -active"><span>2</span></span>
-      <span class="num"><span>3</span></span>
-      <span class="num"><span>4</span></span>
-      <span class="num"><span>5</span></span>
-    </nav>
+<section class="c-updates" id="updates" data-header-color="dark">
+  <div class="upd-top">
+    <span class="upd-kicker">Clinic Notes · 2026</span>
+    <nav class="upd-links"><a href="#updates">Notes</a><a href="#care-areas">Care Areas</a><a href="#admission">Contact</a></nav>
+  </div>
+  <h2 class="upd-word">UPDATES</h2>
+  <div class="upd-fan" id="updFan">
+    <article class="upd-card" style="--rot:-10deg;--d:.05s;z-index:1">
+      <div class="upd-card-in">
+        <h3>Doors Open</h3>
+        <p class="upd-status">Clinic news</p>
+        <p class="upd-meta">Nov 6, 2026</p>
+        <span class="upd-rule"></span>
+        <span class="upd-idx">01 / 03</span>
+        <img src="images/clinic/core.jpg" alt="">
+      </div>
+    </article>
+    <article class="upd-card" style="--rot:-2deg;--d:.22s;z-index:2">
+      <div class="upd-card-in">
+        <h3>New Patients</h3>
+        <p class="upd-status">Now welcoming</p>
+        <p class="upd-meta">North Pickering</p>
+        <span class="upd-rule"></span>
+        <span class="upd-idx">02 / 03</span>
+        <img src="images/clinic/sports.jpg" alt="">
+      </div>
+    </article>
+    <article class="upd-card" style="--rot:11deg;--d:.39s;z-index:3">
+      <div class="upd-card-in">
+        <h3>Assessments</h3>
+        <p class="upd-status">Your first visit</p>
+        <p class="upd-meta">By appointment</p>
+        <span class="upd-rule"></span>
+        <span class="upd-idx">03 / 03</span>
+        <img src="images/clinic/consult.jpg" alt="">
+      </div>
+    </article>
+  </div>
+  <div class="upd-bottom">
+    <p>Stay Well is now open in Seaton, North Pickering, and assessments are booking.</p>
+    <a class="upd-cta" href="https://wa.me/16478915272?text=Hello%20Stay%20Well%2C%20please%20share%20your%20clinic%20notes." target="_blank" rel="noopener">Read the notes <span class="upd-arrow">→</span></a>
   </div>
 </section>
 

@@ -167,23 +167,6 @@
   if (pb) pb.addEventListener('click', function () { manualPlace(placeIdx - 1); });
   if (nb) nb.addEventListener('click', function () { manualPlace(placeIdx + 1); });
 
-  /* ---------- updates sequence (5) ---------- */
-  var updIdx = 1;
-  var updGroups = [$$('.f-s-1 figure'), $$('.f-s-2 figure'), $$('.f-s-3 figure')];
-  var updNums = $$('#updNav .num');
-  function setUpd(i) {
-    updIdx = (i + 5) % 5;
-    updGroups.forEach(function (g) { g.forEach(function (f, j) { f.classList.toggle('-on', j === updIdx); }); });
-    updNums.forEach(function (n, j) { n.classList.toggle('-active', j === updIdx); });
-  }
-  setUpd(1);
-  updNums.forEach(function (n, j) { n.addEventListener('click', function () { setUpd(j); }); });
-  setInterval(function () {
-    var s = $('.c-updates'); if (!s) return;
-    var r = s.getBoundingClientRect();
-    if (r.top < innerHeight && r.bottom > 0) setUpd(updIdx + 1);
-  }, 4200);
-
   /* ---------- cursor lerp (traced: smoothedX/Y, snap when settled) ---------- */
   var cur = $('#cursor');
   if (cur && fine) {
@@ -242,6 +225,42 @@
       var text = 'Hello Stay Well, I would like to book a visit.\nName: ' + name + (city ? '\nCity: ' + city : '') + (msg ? '\nMessage: ' + msg : '');
       open('https://wa.me/16478915272?text=' + encodeURIComponent(text), '_blank');
     });
+  }
+
+  /* ---------- updates wordmark hero: fit, entrance, fan tilt ---------- */
+  var updSec = $('.c-updates'), updWord = $('.upd-word', updSec), updFan = $('#updFan');
+  if (updSec && updWord) {
+    var fitWord = function () {
+      updWord.style.fontSize = '100px';
+      var w = updWord.scrollWidth;
+      if (w > 0) updWord.style.fontSize = (100 * updSec.clientWidth * 0.98 / w) + 'px';
+    };
+    fitWord();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitWord);
+    var fitT; addEventListener('resize', function () { clearTimeout(fitT); fitT = setTimeout(fitWord, 120); });
+    new IntersectionObserver(function (es, io) {
+      es.forEach(function (e) { if (e.isIntersecting) { updSec.classList.add('-inview'); io.disconnect(); } });
+    }, { threshold: .25 }).observe(updSec);
+    var RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (updFan && fine && !RM) {
+      var tx = 0, ty = 0, gx = 0, gy = 0, tiltRun = false;
+      var tiltLoop = function () {
+        gx += (tx - gx) * .07; gy += (ty - gy) * .07;
+        updFan.style.transform = 'rotateY(' + (gx * 3.5) + 'deg) rotateX(' + (-gy * 2.5) + 'deg) translate(' + (gx * 14) + 'px,' + (gy * 10) + 'px)';
+        updSec.style.setProperty('--shx', (-gx * 18) + 'px');
+        updSec.style.setProperty('--shy', (-gy * 14) + 'px');
+        if (Math.abs(tx - gx) > .001 || Math.abs(ty - gy) > .001) requestAnimationFrame(tiltLoop);
+        else tiltRun = false;
+      };
+      var kick = function () { if (!tiltRun) { tiltRun = true; requestAnimationFrame(tiltLoop); } };
+      updSec.addEventListener('pointermove', function (e) {
+        var r = updSec.getBoundingClientRect();
+        tx = ((e.clientX - r.left) / r.width) * 2 - 1;
+        ty = ((e.clientY - r.top) / r.height) * 2 - 1;
+        kick();
+      });
+      updSec.addEventListener('pointerleave', function () { tx = 0; ty = 0; kick(); });
+    }
   }
 
   driveProgress(scrollY);
