@@ -46,6 +46,10 @@ h1,h2,h3,h4,h5,h6{font-family:var(--font-t-1);font-weight:400}
 .rv>span{display:block;transform:translateY(115%) skewY(2deg);transition:transform 1.4s var(--f-cubic);transition-delay:calc(var(--l-delay,0)*1s)}
 .-inview .rv>span,.rv.-inview>span{transform:translateY(0) skewY(0)}
 .fade{opacity:0;transform:translateY(2rem);transition:opacity 1.2s var(--f-smooth),transform 1.2s var(--f-smooth);transition-delay:calc(var(--l-delay,0)*1s)}
+/* char splitter (reference -s-char system) */
+.rv.split>span{transform:none;transition:none}
+.rv.split .ch{display:inline-block;white-space:pre;transform:translateY(120%) rotate(3deg);filter:blur(.06em);transition:transform 1.15s var(--f-cubic),filter 1.15s var(--f-cubic);transition-delay:calc(var(--l-delay,0)*1s + var(--ci)*27ms)}
+.-inview .rv.split .ch,.rv.split.-inview .ch{transform:translateY(0) rotate(0);filter:blur(0)}
 .-inview .fade,.fade.-inview{opacity:1;transform:none}
 /* ---------- cursor ---------- */
 .cursor{position:fixed;left:0;top:0;width:.55rem;height:.55rem;border-radius:50%;background:var(--c-red);z-index:400;pointer-events:none;transform:translate(-50%,-50%);mix-blend-mode:difference;opacity:0}
@@ -274,9 +278,9 @@ footer .base{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;
   <div class="in">
     <div class="kicker -mm"><span>North Pickering, Ontario</span><span>Now Open — Est. November 6, 2026</span><span>Personalized, Hands-On Care</span></div>
     <h1>
-      <span class="rv" style="--l-delay:0"><span>Move Better.</span></span>
-      <span class="rv row2" style="--l-delay:.3"><span>Feel Stronger.</span></span>
-      <span class="rv row3" style="--l-delay:.45"><span>Live Well.</span></span>
+      <span class="rv split" style="--l-delay:0"><span>Move Better.</span></span>
+      <span class="rv split row2" style="--l-delay:.3"><span>Feel Stronger.</span></span>
+      <span class="rv split row3" style="--l-delay:.45"><span>Live Well.</span></span>
     </h1>
     <p class="sub fade" style="--l-delay:.6">A physiotherapy and pelvic health clinic in North Pickering — one-on-one assessment and hands-on treatment, shaped around you.</p>
     <div class="cta-row fade" style="--l-delay:.75">
@@ -454,13 +458,15 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 $$('.rv,.fade,section').forEach(el=>io.observe(el));
 function progressOf(el){const r=el.getBoundingClientRect(),vh=innerHeight;const p=(vh-r.top)/(vh+r.height);return Math.min(1,Math.max(0,p))}
 const progEls=$$('[data-progress]');
+var oi=0,lastObjClick=0;
 /* lerped custom cursor */
 const cur=$('#cursor');let mx=innerWidth/2,my=innerHeight/2,cx=mx,cy=my;
 addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY});
 (function loop(){
   cx+=(mx-cx)*.16; cy+=(my-cy)*.16;
   cur.style.transform=`translate(${cx}px,${cy}px) translate(-50%,-50%)`;
-  progEls.forEach(el=>el.style.setProperty('--progress',progressOf(el).toFixed(4)));
+  progEls.forEach(el=>{const p=progressOf(el);el.style.setProperty('--progress',p.toFixed(4));
+    if(el.id==='how' && performance.now()-lastObjClick>6000){const idx=Math.min(3,Math.floor(p*4));if(idx!==oi){oi=idx;setObj(oi)}}});
   requestAnimationFrame(loop);
 })();
 /* ============ overlays ============ */
@@ -473,6 +479,36 @@ $$('#menu nav a').forEach(a=>a.addEventListener('click',()=>closeOy(menu)));
 addEventListener('keydown',e=>{if(e.key==='Escape'){closeOy(menu);closeOy(formoy)}});
 /* logo click opens menu on second nav item substitute: header has no menu btn in reference mobile — add via logo long list: use People link replacement on small screens */
 if(matchMedia('(max-width:1024px)').matches){const n=document.querySelector('header nav');const b=document.createElement('button');b.textContent='Menu';b.className='-mm';b.style.cssText='letter-spacing:.08em;text-transform:uppercase;pointer-events:all';b.addEventListener('click',()=>openOy(menu));n.prepend(b)}
+/* ============ char splitter (own code, after the reference -s-char system) ============ */
+$$('.rv.split>span').forEach(line=>{
+  const text=line.textContent; line.textContent='';
+  [...text].forEach((c,i)=>{const s=document.createElement('span');s.className='ch';s.style.setProperty('--ci',i);s.textContent=c;line.appendChild(s)});
+});
+/* ============ smooth lerp scroll (own code, after the reference 'smooth' engine) ============ */
+(function(){
+  if(matchMedia('(pointer:coarse)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  let target=scrollY, current=scrollY, lastSetY=scrollY, active=true;
+  const max=()=>document.documentElement.scrollHeight-innerHeight;
+  addEventListener('wheel',e=>{
+    if(!active || menu.classList.contains('open') || formoy.classList.contains('open')) return;
+    if(e.target.closest && e.target.closest('textarea,input,select,.oy')) return;
+    e.preventDefault();
+    target=Math.min(max(),Math.max(0,target+e.deltaY));
+  },{passive:false});
+  addEventListener('scroll',()=>{ if(Math.abs(scrollY-lastSetY)>1.5){ target=scrollY; current=scrollY; lastSetY=scrollY; } },{passive:true});
+  addEventListener('keydown',e=>{ if(['ArrowDown','ArrowUp','PageDown','PageUp',' '].includes(e.key) && !(e.target.closest && e.target.closest('input,textarea,select'))){ target=scrollY; current=scrollY; } });
+  (function tick(){
+    const d=target-current;
+    if(Math.abs(d)>.05){ current+=d*.085; lastSetY=current; scrollTo(0,current); }
+    else if(current!==target){ current=target; lastSetY=current; scrollTo(0,current); }
+    requestAnimationFrame(tick);
+  })();
+  /* anchor links ride the lerp instead of jumping */
+  $$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
+    const el=document.querySelector(a.getAttribute('href')); if(!el) return;
+    e.preventDefault(); target=Math.min(max(),Math.max(0,el.getBoundingClientRect().top+scrollY-10));
+  }));
+})();
 /* ============ book forms -> WhatsApp ============ */
 $$('[data-book-form]').forEach(f=>f.addEventListener('submit',e=>{
   e.preventDefault();
@@ -495,8 +531,7 @@ const steps=[
  {img:'assets/img-core.jpg',cnt:'( IV )',t:'The Home Program',x:'Once formed, your plan leaves the clinic with you — a personalized home program that continues your care between visits, and is refined as you progress.'}];
 const oImg=$('#objImg'),oCnt=$('#objCnt'),oT=$('#objTitle'),oX=$('#objText'),oBtns=$$('#objNav button');
 function setObj(i){const s=steps[i];oImg.src=s.img;oCnt.textContent=s.cnt;oT.textContent=s.t;oX.textContent=s.x;oBtns.forEach((b,j)=>b.classList.toggle('on',j===i))}
-oBtns.forEach(b=>b.addEventListener('click',()=>setObj(+b.dataset.i)));
-let oi=0; setInterval(()=>{ if($('#how').getBoundingClientRect().top<innerHeight&&$('#how').getBoundingClientRect().bottom>0){ oi=(oi+1)%4; setObj(oi);} },4200);
+oBtns.forEach(b=>b.addEventListener('click',()=>{lastObjClick=performance.now();oi=+b.dataset.i;setObj(oi)}));
 </script>
 <script>
 /* ============ DynamicReliefLampEffect — own-code port of the traced engine ============ */
