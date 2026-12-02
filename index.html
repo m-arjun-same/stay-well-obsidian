@@ -114,7 +114,7 @@
         </div>
         <div class="how-body">
           <div class="how-media">
-            <figure class="how-photo"><img id="objDetailImg" src="images/clinic/assessment.jpg" alt="Care step at Stay Well"></figure>
+            <figure class="how-photo" string-parallax><img id="objDetailImg" src="images/clinic/assessment.jpg" alt="Care step at Stay Well"></figure>
             <span class="how-dot"></span>
             <a class="how-pill" href="#admission">Book a Visit <span aria-hidden="true">→</span></a>
             <div class="how-card">
@@ -161,7 +161,7 @@
         <p><span class="ast">✱</span> Once your visit ends, your care continues — a personalized home program, carrying its point of origin.</p>
       </div>
     </div>
-    <figure class="agency-big">
+    <figure class="agency-big" string-parallax>
       <img string-lazy="images/clinic/consult.jpg" alt="A consultation at Stay Well">
       <div class="agency-tags">
         <span>Hands-On ✱</span><span>One-on-One ✱</span><span>Personal ✱</span>
@@ -175,6 +175,7 @@
 
 <!-- c-updates : reference structure -->
 <section class="c-updates" id="updates" data-header-color="dark">
+  <div class="upd-hero">
   <div class="upd-top">
     <span class="upd-kicker">Clinic Notes · 2026</span>
     <nav class="upd-links"><a href="#updates">Notes</a><a href="#care-areas">Care Areas</a><a href="#admission">Contact</a></nav>
@@ -216,6 +217,15 @@
     <p>Stay Well is now open in Seaton, North Pickering, and assessments are booking.</p>
     <a class="upd-cta" href="https://wa.me/16478915272?text=Hello%20Stay%20Well%2C%20please%20share%20your%20clinic%20notes." target="_blank" rel="noopener">Read the notes <span class="upd-arrow">→</span></a>
   </div>
+
+  </div>
+  <div class="upd-notes">
+    <a class="upd-note" href="https://wa.me/16478915272?text=Hello%20Stay%20Well%2C%20please%20share%20your%20clinic%20notes." target="_blank" rel="noopener"><span class="n-num">01</span><span class="n-title">Doors Open</span><span class="n-status">Clinic news</span><span class="n-meta">Nov 6, 2026</span></a>
+    <a class="upd-note" href="https://wa.me/16478915272?text=Hello%20Stay%20Well%2C%20please%20share%20your%20clinic%20notes." target="_blank" rel="noopener"><span class="n-num">02</span><span class="n-title">New Patients</span><span class="n-status">Now welcoming</span><span class="n-meta">North Pickering</span></a>
+    <a class="upd-note" href="https://wa.me/16478915272?text=Hello%20Stay%20Well%2C%20please%20share%20your%20clinic%20notes." target="_blank" rel="noopener"><span class="n-num">03</span><span class="n-title">Assessments</span><span class="n-status">Your first visit</span><span class="n-meta">By appointment</span></a>
+    <a class="upd-note" href="https://wa.me/16478915272?text=Hello%20Stay%20Well%2C%20please%20share%20your%20clinic%20notes." target="_blank" rel="noopener"><span class="n-num">04</span><span class="n-title">Seven Care Areas</span><span class="n-status">All services, one clinic</span><span class="n-meta">At the clinic</span></a>
+    <a class="upd-note" href="https://wa.me/16478915272?text=Hello%20Stay%20Well%2C%20please%20share%20your%20clinic%20notes." target="_blank" rel="noopener"><span class="n-num">05</span><span class="n-title">Led by Mamta Shah, PT</span><span class="n-status">Registered physiotherapist</span><span class="n-meta">Hands On, Markham</span></a>
+  </div>
 </section>
 
 <!-- c-people : reference structure -->
@@ -231,88 +241,90 @@
   </div>
 </section>
 
-<!-- c-admission : reference structure -->
-<section class="c-admission" id="admission" data-header-color="dark">
-  <div class="sequence-canvas">
-    <figure class="-fit i i-1"><img string-lazy="images/clinic/consult.jpg" alt=""></figure>
-    <figure class="-fit i i-2"><img string-lazy="images/clinic/hands-on.jpg" alt=""></figure>
-    <figure class="-fit i i-2"><img string-lazy="images/clinic/core.jpg" alt=""></figure>
-    <figure class="-fit i-c i-1"><img string-lazy="images/clinic/hands-on.jpg" alt=""></figure>
-    <figure class="-fit i-c i-2"><img string-lazy="images/clinic/assessment.jpg" alt=""></figure>
-    <figure class="-fit i-c i-2"><img string-lazy="images/clinic/pelvic.jpg" alt=""></figure>
-  </div>
-  <div class="title"><span class="-lrg-max" string-split>Book a Visit</span></div>
-  <div class="-w">
-    <form id="bookForm" novalidate>
+<!-- c-admission : v10 ink design -->
+<section class="c-admission" id="admission" data-header-color="light" string-enter-vp>
+  <figure class="adm-bg"><img string-lazy="images/clinic/hands-on.jpg" alt=""></figure>
+  <div class="adm-in">
+    <div class="adm-left">
+      <span class="adm-kicker">Now Open · Seaton, North Pickering</span>
+      <h3 class="adm-title">Book a<br>Visit</h3>
+      <p class="adm-note">General enquiries only. Send the form and your message opens in WhatsApp — or reach us directly:</p>
+      <a class="adm-wa" href="https://wa.me/16478915272" target="_blank" rel="noopener">WhatsApp +1 647 891 5272 <span>→</span></a>
+      <p class="adm-addr">Stay Well Physiotherapy and Pelvic Health<br>2866 Shortreed Gardens, Pickering, ON L1X 0R6</p>
+    </div>
+    <form id="bookForm" class="adm-form" novalidate>
       <div class="field name">
-        <label class="-hp -m-hm"><span>Your</span> <span>Name</span></label>
-        <span class="-h2 -m-h6 placeholder">Your full name</span>
-        <input class="-h2 -m-h6" type="text" name="name" autocomplete="name">
-        <div class="string-errors -mm -m-mm validation"></div>
+        <label for="fName">Your Name</label>
+        <input id="fName" type="text" name="name" autocomplete="name" placeholder="Your full name">
+        <div class="validation"></div>
       </div>
       <div class="field email">
-        <label class="-hp -m-hm"><span>Email</span> <span>Address</span></label>
-        <span class="-h2 -m-h6 placeholder">you@example.com</span>
-        <input class="-h2 -m-h6" type="email" name="email" autocomplete="email">
-        <div class="string-errors -mm -m-mm validation"></div>
+        <label for="fEmail">Email Address</label>
+        <input id="fEmail" type="email" name="email" autocomplete="email" placeholder="you@example.com">
+        <div class="validation"></div>
       </div>
-      <div class="field country -off1">
-        <label class="-hp -m-hm"><span>Phone</span></label>
-        <span class="-h2 -m-h6 placeholder">416 555 0132</span>
-        <input class="-h2 -m-h6" type="tel" name="phone" autocomplete="tel">
-        <div class="string-errors -mm -m-mm validation"></div>
+      <div class="field country">
+        <label for="fPhone">Phone</label>
+        <input id="fPhone" type="tel" name="phone" autocomplete="tel" placeholder="416 555 0132">
+        <div class="validation"></div>
       </div>
-      <div class="field city -off1">
-        <label class="-hp -m-hm"><span>City</span></label>
-        <span class="-h2 -m-h6 placeholder">Pickering</span>
-        <input class="-h2 -m-h6" type="text" name="city">
-        <div class="string-errors -mm -m-mm validation"></div>
+      <div class="field city">
+        <label for="fCity">City</label>
+        <input id="fCity" type="text" name="city" placeholder="Pickering">
+        <div class="validation"></div>
       </div>
-      <div class="field tta -off2">
-        <label class="-h4 -m-hp"><span>How Can We</span> <span>Help? /</span></label>
-        <span class="-h4 -m-h6 placeholder">Tell us a little about what you need…</span>
-        <textarea class="-h4 -m-h6" name="msg" rows="2"></textarea>
-        <div class="string-errors -mm -m-mm validation"></div>
+      <div class="field tta">
+        <label for="fMsg">How Can We Help?</label>
+        <textarea id="fMsg" name="msg" rows="3" placeholder="Tell us a little about what you need…"></textarea>
+        <div class="validation"></div>
       </div>
-      <div class="agreement checkbox-wrap -m">
+      <div class="agreement">
         <input type="checkbox" id="agree" name="agree">
-        <span class="checkmark"></span>
-        <label for="agree">I understand this form is for general enquiries only. Please don’t include symptoms, diagnoses, or health card details.<br><a href="#admission">Read Our Privacy Note</a></label>
-        <div class="string-errors -mm -m-m validation"></div>
+        <label for="agree">I understand this form is for general enquiries only. Please don’t include symptoms, diagnoses, or health card details.</label>
+        <div class="validation"></div>
       </div>
-      <div class="button-wrap">
-        <button class="-big button -p -m-m" type="submit"><span class="text -mm -up" string-split>Send via WhatsApp</span></button>
-      </div>
+      <button class="adm-submit" type="submit">Send via WhatsApp <span>→</span></button>
     </form>
   </div>
 </section>
 
-<!-- footer : reference structure -->
-<footer class="page-footer -home" string-enter-vp>
-  <span class="underlay"></span>
-  <div class="-w block">
-    <span class="-mm no-so-me">Now Open — Nov 6</span>
-    <span class="-hp independent">Physiotherapy and pelvic health care in North Pickering, Ontario.</span>
-    <span class="-h4 -m-h6 operating"><span>Now Open in</span> <span>North</span> <span>Pickering.</span></span>
-    <nav>
-      <a class="-h0 -mid-h1 -m-h2 -nl places" href="#places" string-split>Care Areas</a>
-      <a class="-h0 -mid-h1 -m-h2 -nl objects" href="#services" string-split>Services</a>
-      <a class="-h0 -mid-h1 -m-h2 -nl about" href="#about" string-split>About</a>
-      <span class="-h0 -mid-h1 -m-h2 -nl contacts" string-split data-book>Contact</span>
-      <a class="-h0 -mid-h1 -m-h2 -nl people" href="#people" string-split>People</a>
-    </nav>
-    <span class="-m copy">© <span>2026</span></span>
-    <span class="-m expression">Stay Well Physiotherapy and Pelvic Health — now open in North Pickering.</span>
-    <a class="-m credits" href="#admission">2866 Shortreed Gardens, Pickering, ON L1X 0R6</a>
+<!-- footer : v10 ink design -->
+<footer class="page-footer" string-enter-vp>
+  <div class="ft-in">
+    <a class="ft-word" href="#top">Stay Well</a>
+    <p class="ft-tag">Move Better. Feel Stronger. Live Well.</p>
+    <div class="ft-grid">
+      <nav class="ft-col">
+        <span class="ft-h">Explore</span>
+        <a href="#places">Care Areas</a>
+        <a href="#services">Services</a>
+        <a href="#about">About</a>
+        <a href="#people">People</a>
+        <span data-book>Book a Visit</span>
+      </nav>
+      <div class="ft-col">
+        <span class="ft-h">Care Areas</span>
+        <span>Physiotherapy</span>
+        <span>Pelvic Health</span>
+        <span>Registered Massage Therapy</span>
+        <span>Sports Injury Rehabilitation</span>
+        <span>Post-Surgical Rehabilitation</span>
+        <span>TMJ &amp; Headache Treatment</span>
+        <span>Chronic Pain Management</span>
+      </div>
+      <div class="ft-col">
+        <span class="ft-h">Visit</span>
+        <span>2866 Shortreed Gardens</span>
+        <span>Pickering, ON L1X 0R6</span>
+        <a href="https://wa.me/16478915272" target="_blank" rel="noopener">WhatsApp +1 647 891 5272</a>
+        <span>Now Open — Nov 6, 2026</span>
+      </div>
+    </div>
+    <div class="ft-base">
+      <span>© 2026 Stay Well Physiotherapy and Pelvic Health</span>
+      <span>Physiotherapy and pelvic health care in North Pickering, Ontario.</span>
+    </div>
   </div>
-  <div class="-w after">
-    <a class="-nl" href="#top"><span class="-h5 the">The</span> <span class="-h5 obsidian">Stay Well</span> <span class="-h5 assembly">Physiotherapy</span></a>
-    <span class="-m -m-lrg slash">/</span>
-    <p class="ip-1"><a href="#admission">Move Better. Live Well.</a> is the Stay Well promise — hands-on, one-on-one care.</p>
-    <p class="-m ip-2">Assessment, hands-on treatment, supervised exercise, and a personalized home program — planned around your goals, visit by visit.</p>
-    <figure><img string-lazy="images/clinic/core.jpg" alt=""></figure>
-  </div>
-  <figure class="stone-3"><img string-lazy="images/clinic/core.jpg" alt=""></figure>
 </footer>
 </main>
 
