@@ -434,6 +434,17 @@ header.-dark .sep{background:var(--c-black)}
   .c-admission .field input,.c-admission .field textarea,.c-admission .validation{grid-column:1}
   .page-footer .after{grid-template-columns:1fr}
   .page-footer .stone-3{display:none}
+  .c-places-after .caption{max-width:none;font-size:1rem;line-height:1.55}
+  .c-places-after .subtitle{font-size:1.02rem;line-height:1.45}
+  .c-updates .update-status{font-size:1.12rem}
+  .c-updates .update-title{font-size:1.18rem}
+  .c-updates .update-caption{width:auto;max-width:none;font-size:.96rem;line-height:1.55}
+  .c-updates .u-s-3,.c-updates .u-t-3,.c-updates .u-c-3{width:auto}
+  .c-people .caption{font-size:1.12rem;line-height:1.45}
+  .c-people .tt-ending{font-size:.95rem}
+  .c-admission .field .placeholder{color:rgba(21,20,21,.34);filter:blur(.6px)}
+  .c-admission .agreement{font-size:.95rem;line-height:1.55}
+  .page-footer .copy,.page-footer .expression,.page-footer .credits{font-size:.92rem;line-height:1.5}
   .menu-overlay nav a{font-size:var(--h2)}
 }
 @media(prefers-reduced-motion:reduce){
