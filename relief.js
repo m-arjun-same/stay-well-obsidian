@@ -84,7 +84,7 @@
     gl.bindTexture(gl.TEXTURE_2D, imgTex);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
   };
-  img.src = 'images/home/stone.webp';
+  img.src = 'images/clinic/core.jpg';
 
   function resize() {
     var r = canvas.parentElement.getBoundingClientRect();

@@ -64,7 +64,7 @@
     }, { threshold: .2 }).observe(el);
   });
 
-  var progressEls = $$('[string-parallax], .c-places .sticky-container, .c-objects .sequence');
+  var progressEls = $$('[string-parallax], .c-places .sticky-container, .c-objects .sequence, .c-objects .sticky-container-1');
   function driveProgress(y) {
     progressEls.forEach(function (el) {
       var r = el.getBoundingClientRect();
@@ -82,10 +82,12 @@
         w.classList.toggle('-active', i === step);
         w.classList.toggle('-under', i < step);
       });
-      var names = ['(I) Physiotherapy', '(III) Massage Therapy', '(V) Pelvic Health', '(VI) Sports Rehab'];
-      var nm = $('#objName'), nu = $('#objNum');
+      var names = ['(I) Assessment', '(II) Hands-On Care', '(III) Pelvic Health', '(IV) Sports Rehab'];
+      var imgs = ['images/clinic/assessment.jpg', 'images/clinic/hands-on.jpg', 'images/clinic/pelvic.jpg', 'images/clinic/sports.jpg'];
+      var nm = $('#objName'), nu = $('#objNum'), di = $('#objDetailImg');
       if (nm && nm.textContent !== names[step]) nm.textContent = names[step];
       if (nu) nu.textContent = step + 1;
+      if (di && di.getAttribute('src') !== imgs[step]) di.setAttribute('src', imgs[step]);
     }
     /* places sequence: scroll-sliced step inside its sticky range */
     var pc = $('.c-places .sticky-container');
@@ -97,13 +99,13 @@
   }
 
   /* ---------- smooth virtual scroll (traced: impulse, lerp, threshold .1) ---------- */
-  var target = scrollY, current = scrollY, lastSetY = -1, force = 0, running = false;
+  var target = scrollY, current = scrollY, lastSetY = -1, force = 0, running = false, stopT = 0;
   var fine = matchMedia('(pointer:fine)').matches;
   function loop() {
     var diff = target - current;
     force = diff * .085;
     if (Math.abs(diff) < .1 && Math.abs(force) < .1) {
-      running = false;
+      running = false; stopT = performance.now();
       if (Math.abs(diff) > .01) { current = target; lastSetY = Math.round(current); scrollTo(0, current); }
       driveProgress(current); return;
     }
@@ -123,29 +125,27 @@
       kick();
     }, { passive: false });
     addEventListener('scroll', function () {
+      if (running || performance.now() - stopT < 200) return;
       if (Math.abs(scrollY - lastSetY) > 2) { target = scrollY; current = scrollY; driveProgress(scrollY); }
     }, { passive: true });
   } else {
     addEventListener('scroll', function () { driveProgress(scrollY); }, { passive: true });
   }
-  driveProgress(scrollY);
-
   /* ---------- header state + colour ---------- */
   var header = $('#siteHeader');
   var sections = $$('[data-header-color]');
   addEventListener('scroll', function () {
     header.classList.toggle('-scrolled', scrollY > innerHeight * .6);
-    var mid = scrollY + innerHeight * .3, dark = true;
+    var darkText = false;
     sections.forEach(function (s) {
       var r = s.getBoundingClientRect();
-      if (r.top <= innerHeight * .3 && r.bottom >= innerHeight * .3) dark = s.dataset.headerColor !== 'light';
+      if (r.top <= innerHeight * .3 && r.bottom >= innerHeight * .3) darkText = s.dataset.headerColor === 'dark';
     });
-    header.classList.toggle('-dark', !dark ? false : false); /* hero is dark bg: header stays cream */
-    header.style.color = '';
+    header.classList.toggle('-dark', darkText);
   }, { passive: true });
 
   /* ---------- places sequence (7) ---------- */
-  var placeNames = ['Physiotherapy', 'Registered Massage', 'Sports Rehab', 'Pelvic Health', 'Post-Surgical Rehab', 'TMJ & Headache Care', 'Chronic Pain Care'];
+  var placeNames = ['Physiotherapy', 'Registered Massage', 'Pelvic Health', 'Post-Surgical Rehab', 'Sports Rehab', 'TMJ & Headache Care', 'Chronic Pain Care'];
   var placeIdx = 3, placeLock = false;
   var placeFigs = $$('#placeSeq figure');
   function setPlace(i, fromScroll) {
@@ -243,4 +243,6 @@
       open('https://wa.me/16478915272?text=' + encodeURIComponent(text), '_blank');
     });
   }
+
+  driveProgress(scrollY);
 })();
