@@ -1,625 +1,326 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Stay Well Physiotherapy and Pelvic Health — North Pickering</title>
-<meta name="theme-color" content="#151415">
-<meta name="description" content="Stay Well Physiotherapy and Pelvic Health is a physiotherapy and pelvic health clinic in North Pickering, Ontario. Move Better. Feel Stronger. Live Well.">
-<style>
-@font-face{font-family:OTJubilee-Platinum;src:url(assets/fonts/OTJubilee-PlatinumRegular.woff2) format("woff2");font-style:normal;font-display:swap}
-@font-face{font-family:Voyage-Regular;src:url(assets/fonts/Voyage-Regular.woff2) format("woff2");font-style:normal;font-display:swap}
-@font-face{font-family:Switzer-Regular;src:url(assets/fonts/Switzer-Regular.woff2) format("woff2");font-style:normal;font-display:swap}
-@font-face{font-family:Switzer-Medium;src:url(assets/fonts/Switzer-Medium.woff2) format("woff2");font-style:normal;font-display:swap}
-:root{
---c-black:#151415;--c-black-rgb:21,20,21;--c-stone:#242324;--c-stone-rgb:36,35,36;
---c-grey:#3f383c;--c-brown:#7b5136;--c-brown-rgb:123,81,54;--c-yellow:#f1eade;--c-yellow-rgb:241,234,222;
---c-red:#ff5113;--c-red-rgb:255,81,19;--c-stroke:#9faf9b;--c-stroke-rgb:159,175,155;--c-white:#fff;
---font-t-1:"OTJubilee-Platinum",serif;--font-t-2:"Voyage-Regular",serif;
---font-b-regular:"Switzer-Regular",system-ui,sans-serif;--font-b-medium:"Switzer-Medium",system-ui,sans-serif;
---type-step:1.25;--p:1rem;--m:calc(var(--p)/var(--type-step));--mm:calc(var(--m)/var(--type-step));
---h6:calc(var(--p)*var(--type-step));--h5:calc(var(--h6)*var(--type-step));--h4:calc(var(--h5)*var(--type-step));
---h3:calc(var(--h4)*var(--type-step));--h2:calc(var(--h3)*var(--type-step));--h1:calc(var(--h2)*var(--type-step));
---h0:calc(var(--h1)*var(--type-step));--large:max(calc(var(--h0)*var(--type-step)*var(--type-step)),12.5vw);
---f-cubic:cubic-bezier(.35,.35,0,1);--f-cubic-in:cubic-bezier(.69,0,0,1);--f-fast:cubic-bezier(.2,.75,.35,1);
---f-smooth:cubic-bezier(.5,0,.3,1);--f-smooth-alt:cubic-bezier(.6,0,.05,1);--f-bounce:cubic-bezier(.6,.5,0,3);
---g-gap:var(--p);--g-margin:calc(var(--g-gap)*2);
-}
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:auto}
-html.lenis-off{overflow:hidden}
-body{background:var(--c-black);color:var(--c-yellow);font-family:var(--font-b-regular);font-size:1rem;line-height:1.3;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-::selection{background:var(--c-red);color:var(--c-white)}
-img{display:block;max-width:100%}
-a{color:inherit;text-decoration:none}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-h1,h2,h3,h4,h5,h6{font-family:var(--font-t-1);font-weight:400}
-.-h0{font-size:var(--h0);line-height:.98}.-h1{font-size:var(--h1);line-height:1}.-h2{font-size:var(--h2);line-height:1.02}
-.-h3{font-size:var(--h3);line-height:1.05}.-h4{font-size:var(--h4);line-height:1.1}.-h5{font-size:var(--h5);line-height:1.15}
-.-large{font-size:var(--large);line-height:.9}
-.-mm{font-size:var(--mm);letter-spacing:.08em;text-transform:uppercase}
-.-m{font-size:var(--m)}
-.-hp{font-size:var(--p)}
-.wrap{padding-left:var(--g-margin);padding-right:var(--g-margin)}
-/* ---------- reveal lines (splitter output) ---------- */
-.rv{display:block;overflow:hidden}
-.rv>span{display:block;transform:translateY(115%) skewY(2deg);transition:transform 1.4s var(--f-cubic);transition-delay:calc(var(--l-delay,0)*1s)}
-.-inview .rv>span,.rv.-inview>span{transform:translateY(0) skewY(0)}
-.fade{opacity:0;transform:translateY(2rem);transition:opacity 1.2s var(--f-smooth),transform 1.2s var(--f-smooth);transition-delay:calc(var(--l-delay,0)*1s)}
-/* char splitter (reference -s-char system) */
-.rv.split>span{transform:none;transition:none}
-.rv.split .ch{display:inline-block;white-space:pre;transform:translateY(120%) rotate(3deg);filter:blur(.06em);transition:transform 1.15s var(--f-cubic),filter 1.15s var(--f-cubic);transition-delay:calc(var(--l-delay,0)*1s + var(--ci)*27ms)}
-.-inview .rv.split .ch,.rv.split.-inview .ch{transform:translateY(0) rotate(0);filter:blur(0)}
-.-inview .fade,.fade.-inview{opacity:1;transform:none}
-/* ---------- cursor ---------- */
-.cursor{position:fixed;left:0;top:0;width:.55rem;height:.55rem;border-radius:50%;background:var(--c-red);z-index:400;pointer-events:none;transform:translate(-50%,-50%);mix-blend-mode:difference;opacity:0}
-@media(pointer:fine){.cursor{opacity:1}}
-/* ---------- header ---------- */
-header{position:fixed;left:0;top:0;width:100%;z-index:102;pointer-events:none;color:var(--c-yellow);padding-top:var(--mm);padding-bottom:var(--h1);
-background-image:linear-gradient(180deg,rgba(var(--c-brown-rgb),.6) 0,rgba(var(--c-brown-rgb),.57) 17%,rgba(var(--c-brown-rgb),.48) 31%,rgba(var(--c-brown-rgb),.36) 44%,rgba(var(--c-brown-rgb),.24) 56%,rgba(var(--c-brown-rgb),.12) 69%,rgba(var(--c-brown-rgb),.03) 83%,rgba(var(--c-brown-rgb),0) 100%)}
-header .in{display:flex;justify-content:space-between;align-items:flex-start;padding-left:var(--g-margin);padding-right:var(--g-margin)}
-.logo{pointer-events:all;display:flex;flex-direction:column;line-height:.85;font-family:var(--font-t-1);font-size:var(--h5);transition:color .9s var(--f-cubic)}
-.logo .l2{margin-left:.85em}.logo .l3{margin-left:1em}
-.logo small{font-family:var(--font-b-regular);font-size:var(--mm);letter-spacing:.08em;text-transform:uppercase;color:rgba(var(--c-yellow-rgb),.65);margin-top:.6em;margin-left:.2em}
-header nav{display:flex;gap:2.2rem;pointer-events:all;align-items:flex-start}
-header nav a,header nav button{font-size:var(--mm);letter-spacing:.08em;text-transform:uppercase;position:relative;padding-top:.4em}
-header nav a::after{content:"";position:absolute;left:0;bottom:-.35em;height:1px;width:100%;background:var(--c-red);transform:scaleX(0);transform-origin:100% 50%;transition:transform .6s var(--f-cubic)}
-header nav a:hover::after{transform:scaleX(1);transform-origin:0 50%}
-.btn-book{pointer-events:all;border:1px solid rgba(var(--c-yellow-rgb),.4);border-radius:99px;padding:.55em 1.3em;font-size:var(--mm);letter-spacing:.08em;text-transform:uppercase;transition:background .5s var(--f-cubic),color .5s var(--f-cubic),border-color .5s}
-.btn-book:hover{background:var(--c-red);border-color:var(--c-red);color:var(--c-white)}
-@media(max-width:1024px){header nav a{display:none}}
-/* ---------- overlays (menu / form) ---------- */
-.oy{position:fixed;inset:0;z-index:200;background:var(--c-stone);color:var(--c-yellow);clip-path:inset(0 0 100% 0);transition:clip-path .9s var(--f-cubic-in);overflow-y:auto;visibility:hidden}
-.oy.open{clip-path:inset(0 0 0% 0);visibility:visible}
-.oy .top{display:flex;justify-content:space-between;align-items:flex-start;padding:var(--mm) var(--g-margin) 0}
-.oy .close{font-size:var(--mm);letter-spacing:.08em;text-transform:uppercase;position:relative;padding:.4em 0}
-.oy .close::before,.oy .close::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:60%;background:var(--c-red);transition:width .5s var(--f-cubic)}
-.oy .close:hover::before,.oy .close:hover::after{width:120%}
-.oy nav.big{padding:8vh var(--g-margin)}
-.oy nav.big a{display:block;font-family:var(--font-t-1);font-size:var(--h0);line-height:1.05;width:max-content;max-width:100%}
-.oy nav.big a i{font-style:normal;color:var(--c-red);font-size:var(--h4);vertical-align:super;margin-right:.5em}
-.oy nav.big a:hover{color:var(--c-red)}
-.oy .foot{padding:0 var(--g-margin) var(--h1);display:flex;gap:3rem;flex-wrap:wrap;color:rgba(var(--c-yellow-rgb),.7)}
-/* ---------- form ---------- */
-form.book{padding:6vh var(--g-margin) var(--h1);max-width:900px}
-form.book h2{font-size:var(--h1);line-height:1;margin-bottom:var(--h4)}
-.field{margin-bottom:var(--h4)}
-.field label{display:block;font-size:var(--mm);letter-spacing:.08em;text-transform:uppercase;color:rgba(var(--c-yellow-rgb),.65);margin-bottom:.5em}
-.field input,.field textarea,.field select{width:100%;background:transparent;border:0;border-bottom:1px solid rgba(var(--c-yellow-rgb),.35);color:var(--c-yellow);font:inherit;font-size:var(--h5);padding:.3em 0;outline:none;border-radius:0}
-.field input:focus,.field textarea:focus{border-color:var(--c-red)}
-.field textarea{resize:vertical;min-height:3.2em}
-.check{display:flex;gap:.8em;align-items:flex-start;font-size:var(--m);color:rgba(var(--c-yellow-rgb),.8);max-width:34em}
-.check input{margin-top:.25em;accent-color:var(--c-red);width:1rem;height:1rem;flex:none}
-.submit{margin-top:var(--h3);display:inline-flex;align-items:center;gap:1em;font-family:var(--font-t-1);font-size:var(--h3);color:var(--c-yellow)}
-.submit .arr{display:inline-grid;place-items:center;width:1.6em;height:1.6em;border:1px solid rgba(var(--c-yellow-rgb),.4);border-radius:50%;transition:background .5s var(--f-cubic),transform .5s var(--f-bounce)}
-.submit:hover .arr{background:var(--c-red);transform:translateX(.2em)}
-.fine{margin-top:var(--p);font-size:var(--m);color:rgba(var(--c-yellow-rgb),.55);max-width:36em}
-/* ---------- welcome ---------- */
-.c-welcome{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;background:var(--c-black)}
-#relief{position:absolute;inset:0;width:100%;height:100%}
-.c-welcome .veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(var(--c-black-rgb),.25),rgba(var(--c-black-rgb),0) 40%,rgba(var(--c-black-rgb),.55));pointer-events:none}
-.welcome-path{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.welcome-path path{stroke-dasharray:2400;stroke-dashoffset:calc(2400 - var(--progress,0)*2400)}
-.c-welcome .in{position:relative;z-index:2;padding:0 var(--g-margin) var(--h2)}
-.c-welcome .kicker{display:flex;justify-content:space-between;gap:1rem;color:rgba(var(--c-yellow-rgb),.85);margin-bottom:var(--h3);flex-wrap:wrap}
-.c-welcome h1{font-size:clamp(3rem,9.5vw,var(--large));line-height:.92}
-.c-welcome h1 .row2{margin-left:8vw;color:transparent;-webkit-text-stroke:1px var(--c-yellow)}
-.c-welcome h1 .row3{margin-left:2vw;font-family:var(--font-t-2)}
-.c-welcome .sub{margin-top:var(--h4);max-width:26em;font-size:var(--h5);line-height:1.25}
-.cta-row{display:flex;align-items:center;gap:2rem;margin-top:var(--h3);flex-wrap:wrap}
-.cta-label{display:flex;flex-direction:column;font-size:var(--mm);letter-spacing:.08em;text-transform:uppercase;color:rgba(var(--c-yellow-rgb),.75);line-height:1.5}
-.btn-big{display:inline-flex;align-items:center;gap:1em;border:1px solid rgba(var(--c-yellow-rgb),.45);border-radius:99px;padding:.9em 1.8em;font-size:var(--p);transition:background .5s var(--f-cubic),border-color .5s}
-.btn-big:hover{background:var(--c-red);border-color:var(--c-red);color:#fff}
-.btn-big .dot{width:.5em;height:.5em;border-radius:50%;background:var(--c-red);transition:background .5s}
-.btn-big:hover .dot{background:#fff}
-.thumbs{position:absolute;right:var(--g-margin);bottom:var(--h2);display:flex;gap:var(--g-gap);z-index:2}
-.thumbs figure{width:9.5rem;height:12rem;overflow:hidden}
-.thumbs img{width:100%;height:100%;object-fit:cover;transform:scale(1.15)}
-@media(max-width:1024px){.thumbs{display:none}.c-welcome h1{font-size:12.5vw}.c-welcome .sub{font-size:1.05rem}.logo small{display:none}.c-welcome .kicker span:nth-child(2){display:none}}
-/* ---------- section shell ---------- */
-section{position:relative}
-.sec-head{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:var(--h1) var(--g-margin) var(--h3)}
-.sec-head .idx{color:var(--c-red)}
-/* ---------- places / care areas ---------- */
-.c-places{background:var(--c-black);padding-bottom:var(--h0)}
-.c-places .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--g-gap);padding:0 var(--g-margin)}
-.c-places .intro{grid-column:1/6}
-.c-places .intro h2{font-size:var(--h1);line-height:1}
-.c-places .intro p{margin-top:var(--h4);max-width:24em;color:rgba(var(--c-yellow-rgb),.82);font-size:var(--p);line-height:1.45}
-.c-places .stage{grid-column:7/13;position:relative;min-height:34rem}
-.c-places .stage figure{position:absolute;inset:0;opacity:0;transition:opacity .8s var(--f-smooth);overflow:hidden}
-.c-places .stage figure.on{opacity:1}
-.c-places .stage img{width:100%;height:100%;object-fit:cover;transform:scale(calc(1.12 - var(--progress,0)*.12))}
-.c-places .counter{position:absolute;left:var(--g-margin);bottom:-1em;font-family:var(--font-t-1);font-size:var(--h2);z-index:3}
-.c-places .counter b{font-weight:400;color:var(--c-red)}
-.care-list{padding:var(--h1) var(--g-margin) 0;list-style:none}
-.care-list li{border-top:1px solid rgba(var(--c-yellow-rgb),.18);padding:.35em 0;display:flex;align-items:baseline;gap:1.2rem;cursor:pointer}
-.care-list li:last-child{border-bottom:1px solid rgba(var(--c-yellow-rgb),.18)}
-.care-list .n{font-size:var(--mm);color:rgba(var(--c-yellow-rgb),.55)}
-.care-list .t{font-family:var(--font-t-1);font-size:var(--h2);line-height:1.05;transition:transform .7s var(--f-cubic),color .5s}
-.care-list li:hover .t,.care-list li.on .t{transform:translateX(1.2rem);color:var(--c-red)}
-.care-list .tag{margin-left:auto;font-size:var(--mm);letter-spacing:.08em;text-transform:uppercase;color:rgba(var(--c-yellow-rgb),.55);text-align:right}
-@media(max-width:1024px){.c-places .intro,.c-places .stage{grid-column:1/13}.c-places .stage{min-height:20rem;margin-top:2rem}.care-list .t{font-size:var(--h3)}}
-/* ---------- places-after ---------- */
-.c-places-after{background:var(--c-yellow);color:var(--c-black);padding:var(--h0) var(--g-margin);text-align:left}
-.c-places-after h2{font-size:var(--h1);line-height:1.02;max-width:16em}
-.c-places-after h2 em{font-family:var(--font-t-2);font-style:normal;color:var(--c-red)}
-.c-places-after p{margin-top:var(--h4);max-width:30em;font-size:var(--p);line-height:1.5;color:rgba(var(--c-black-rgb),.75)}
-.c-places-after .row{display:flex;gap:3rem;flex-wrap:wrap;margin-top:var(--h2)}
-.c-places-after .cell b{display:block;font-family:var(--font-t-1);font-weight:400;font-size:var(--h3)}
-.c-places-after .cell span{font-size:var(--mm);letter-spacing:.08em;text-transform:uppercase;color:rgba(var(--c-black-rgb),.6)}
-/* ---------- objects / how care works ---------- */
-.c-objects{background:var(--c-stone);padding-bottom:var(--h0)}
-.obj-stage{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--g-gap);padding:0 var(--g-margin)}
-.obj-stage figure{grid-column:1/8;height:70vh;overflow:hidden}
-.obj-stage figure img{width:100%;height:100%;object-fit:cover;transform:scale(calc(1.15 - var(--progress,0)*.15))}
-.obj-stage .side{grid-column:8/13;display:flex;flex-direction:column;justify-content:flex-end}
-.obj-stage .side .cnt{font-family:var(--font-t-1);font-size:var(--h2);color:var(--c-red)}
-.obj-stage .side h3{font-size:var(--h2);line-height:1.02;margin:.3em 0}
-.obj-stage .side p{color:rgba(var(--c-yellow-rgb),.82);line-height:1.5;max-width:22em}
-.obj-nav{display:flex;gap:.6rem;padding:var(--h3) var(--g-margin) 0;flex-wrap:wrap}
-.obj-nav button{border:1px solid rgba(var(--c-yellow-rgb),.3);border-radius:99px;padding:.6em 1.2em;font-size:var(--mm);letter-spacing:.08em;text-transform:uppercase;transition:.4s var(--f-cubic)}
-.obj-nav button.on,.obj-nav button:hover{background:var(--c-yellow);color:var(--c-black);border-color:var(--c-yellow)}
-@media(max-width:1024px){.obj-stage figure,.obj-stage .side{grid-column:1/13}.obj-stage figure{height:46vh}}
-/* ---------- connection ---------- */
-.c-connection{background:var(--c-black);padding:var(--h0) var(--g-margin)}
-.c-connection .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--g-gap)}
-.c-connection figure{grid-column:1/7;height:64vh;overflow:hidden}
-.c-connection figure img{width:100%;height:100%;object-fit:cover;transform:translateY(calc((var(--progress,0) - .5)*8%)) scale(1.12)}
-.c-connection .txt{grid-column:8/13;align-self:center}
-.c-connection .txt h2{font-size:var(--h2);line-height:1.05}
-.c-connection .txt p{margin-top:var(--h4);color:rgba(var(--c-yellow-rgb),.82);line-height:1.55;max-width:26em}
-@media(max-width:1024px){.c-connection figure,.c-connection .txt{grid-column:1/13}.c-connection figure{height:44vh}}
-/* ---------- updates ---------- */
-.c-updates{background:var(--c-black);padding-bottom:var(--h0)}
-.up-list{list-style:none;padding:0 var(--g-margin)}
-.up-list li{display:grid;grid-template-columns:4rem 1fr 10rem;gap:var(--g-gap);align-items:center;border-top:1px solid rgba(var(--c-yellow-rgb),.16);padding:var(--h4) 0}
-.up-list li:last-child{border-bottom:1px solid rgba(var(--c-yellow-rgb),.16)}
-.up-list .n{font-family:var(--font-t-1);font-size:var(--h3);color:var(--c-red)}
-.up-list h3{font-size:var(--h3);line-height:1.1}
-.up-list .k{font-size:var(--mm);letter-spacing:.08em;text-transform:uppercase;color:rgba(var(--c-yellow-rgb),.55);margin-bottom:.6em}
-.up-list p{color:rgba(var(--c-yellow-rgb),.78);line-height:1.5;max-width:38em;margin-top:.5em}
-.up-list figure{height:7.5rem;overflow:hidden}
-.up-list figure img{width:100%;height:100%;object-fit:cover}
-@media(max-width:1024px){.up-list li{grid-template-columns:2.4rem 1fr}.up-list figure{display:none}}
-/* ---------- people ---------- */
-.c-people{background:var(--c-brown);color:var(--c-yellow);padding-bottom:var(--h0);overflow:hidden}
-.c-people .big{padding:var(--h1) var(--g-margin) 0;font-family:var(--font-t-1);font-size:var(--h0);line-height:.95}
-.c-people .big em{font-family:var(--font-t-2);font-style:normal}
-.c-people figure.wall{margin:var(--h2) var(--g-margin) 0;height:72vh;overflow:hidden}
-.c-people figure.wall img{width:100%;height:100%;object-fit:cover;transform:translateY(calc((var(--progress,0) - .5)*10%)) scale(1.12)}
-.c-people .cols{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--g-gap);padding:var(--h2) var(--g-margin) 0}
-.c-people .cols .a{grid-column:1/6}.c-people .cols .b{grid-column:7/12}
-.c-people h3{font-size:var(--h3);line-height:1.1;margin-bottom:.5em}
-.c-people p{line-height:1.55;color:rgba(var(--c-yellow-rgb),.88);max-width:26em}
-@media(max-width:1024px){.c-people .cols .a,.c-people .cols .b{grid-column:1/13}.c-people figure.wall{height:46vh}}
-/* ---------- admission ---------- */
-.c-admission{background:var(--c-black);padding:var(--h0) var(--g-margin)}
-.c-admission .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--g-gap)}
-.c-admission .intro{grid-column:1/6}
-.c-admission .intro h2{font-size:var(--h1);line-height:1}
-.c-admission .intro p{margin-top:var(--h4);color:rgba(var(--c-yellow-rgb),.82);line-height:1.55;max-width:24em}
-.c-admission form{grid-column:7/13}
-.c-admission form .field input,.c-admission form .field textarea{font-size:var(--p)}
-@media(max-width:1024px){.c-admission .intro,.c-admission form{grid-column:1/13}}
-/* ---------- footer ---------- */
-footer{background:var(--c-black);border-top:1px solid rgba(var(--c-yellow-rgb),.15);padding:var(--h1) var(--g-margin) var(--h3);overflow:hidden}
-footer .cols{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--g-gap)}
-footer .c1{grid-column:1/5}footer .c2{grid-column:6/9}footer .c3{grid-column:10/13}
-footer h4{font-family:var(--font-b-regular);font-size:var(--mm);letter-spacing:.08em;text-transform:uppercase;color:rgba(var(--c-yellow-rgb),.55);margin-bottom:1em}
-footer li{list-style:none;margin-bottom:.45em}
-footer a:hover{color:var(--c-red)}
-footer p{color:rgba(var(--c-yellow-rgb),.8);line-height:1.55}
-footer .giant{font-family:var(--font-t-1);font-size:18.5vw;line-height:.82;text-align:center;margin-top:var(--h1);color:var(--c-yellow);white-space:nowrap}
-footer .giant em{font-family:var(--font-t-2);font-style:normal;color:var(--c-red)}
-footer .base{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-top:var(--h3);font-size:var(--mm);letter-spacing:.06em;text-transform:uppercase;color:rgba(var(--c-yellow-rgb),.55)}
-@media(max-width:1024px){footer .c1,footer .c2,footer .c3{grid-column:1/13}footer .giant{font-size:17vw}}
-</style>
+<meta name="description" content="Stay Well Physiotherapy and Pelvic Health — hands-on, one-on-one physiotherapy and pelvic health care in North Pickering, Ontario. Now open.">
+<link rel="icon" href="fav/favicon.ico">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="cursor" id="cursor"></div>
+<div id="app">
+<main class="page home-page">
 
-<header>
-  <div class="in">
-    <a class="logo" href="#top" aria-label="Stay Well Physiotherapy and Pelvic Health">
-      <span>Stay</span><span class="l2">Well</span><span class="l3">Clinic</span>
-      <small>Physiotherapy &amp; Pelvic Health</small>
-    </a>
-    <nav>
-      <a href="#care">Care Areas</a>
-      <a href="#how">How Care Works</a>
-      <a href="#people">People</a>
-      <a href="#about">About</a>
-      <button class="btn-book" data-open-form>Book a Visit</button>
+<!-- c-welcome : reference structure -->
+<section class="c-welcome" data-header-color="dark" string-enter-vp>
+  <div class="-w">
+    <span class="-lrg title line-1" string-split>Move</span>
+    <span class="-lrg title line-2" string-split>Better</span>
+    <span class="-lrg title line-3" string-split>Stronger</span>
+    <p class="-mm line-1-m -a-to-top">Now Open<br>in Pickering</p>
+    <p class="-mm line-2-m -a-to-top">Physiotherapy and<br>Pelvic Health</p>
+    <div class="cta -a-to-top">
+      <span class="cta-label -hp"><span>Your Recovery</span> <span>Starts</span> <span>Here /</span></span>
+      <button class="-big button -p -m-m" data-book><span class="text -mm -up" string-split>Book a Visit</span></button>
+    </div>
+    <div class="stone">
+      <img src="images/home/stone.webp" alt="Stay Well Physiotherapy and Pelvic Health">
+      <span class="hover-1"></span><span class="hover-2"></span>
+    </div>
+    <figure class="-fit places"><img string-lazy="images/offices/6.webp" alt="Physiotherapy care area"></figure>
+    <figure class="-fit items"><img string-lazy="images/offices/7.webp" alt="Pelvic health care area"></figure>
+  </div>
+</section>
+
+<!-- c-places : reference structure -->
+<section class="c-places" data-header-color="dark">
+  <div class="title">
+    <span class="-lrg line-1" string-split>Explore</span>
+    <span class="-lrg line-2" string-split>Care Areas</span>
+  </div>
+  <span class="caption -h5 -m-h6" string-parallax><span>Seven</span> <span>Care Areas</span> <span>One Clinic</span></span>
+  <div class="places-story">
+    <div class="gl"><div class="relief-bg"><canvas id="relief"></canvas></div></div>
+    <div class="-w">
+      <div class="sticky-container" string-enter-vp>
+        <div class="-gc">
+          <figure class="-fit i i-1"><img string-lazy="images/offices/1.webp" alt="Physiotherapy"></figure>
+          <figure class="-fit i i-2"><img string-lazy="images/offices/2.webp" alt="Pelvic Health"></figure>
+          <figure class="-fit i i-3"><img string-lazy="images/offices/3.webp" alt="Massage Therapy"></figure>
+          <figure class="-fit i i-4"><img string-lazy="images/offices/4.webp" alt="Pelvic Health"></figure>
+          <figure class="-fit i i-5"><img string-lazy="images/offices/5.webp" alt="Sports Rehabilitation"></figure>
+          <figure class="-fit i i-6"><img string-lazy="images/offices/6.webp" alt="Post-Surgical Rehabilitation"></figure>
+          <div class="sequence-container">
+            <div class="sequence-controller" id="placeSeq">
+              <figure class="-fit"><img string-lazy="images/offices/1.jpg" alt=""></figure>
+              <figure class="-fit"><img string-lazy="images/offices/2.jpg" alt=""></figure>
+              <figure class="-fit"><img string-lazy="images/offices/3.jpg" alt=""></figure>
+              <figure class="-fit"><img string-lazy="images/offices/4.jpg" alt=""></figure>
+              <figure class="-fit"><img string-lazy="images/offices/5.jpg" alt=""></figure>
+              <figure class="-fit"><img string-lazy="images/offices/6.jpg" alt=""></figure>
+              <figure class="-fit"><img string-lazy="images/offices/7.jpg" alt=""></figure>
+            </div>
+          </div>
+          <div class="sequesnce-nav">
+            <span class="place-name -h5"><span string-split id="placeName">Pelvic Health</span></span>
+            <nav>
+              <button class="prev" id="placePrev" aria-label="Previous care area"></button>
+              <button class="next" id="placeNext" aria-label="Next care area"></button>
+              <div class="order -h5"><span><span id="placeNum">4</span> <span>/7</span></span></div>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="progress-end"></div>
+  </div>
+</section>
+
+<!-- c-places-after : reference structure -->
+<section class="c-places-after" data-header-color="dark" string-enter-vp>
+  <div class="figure-map"><figure><img string-lazy="images/home/figure-map.webp" alt=""></figure></div>
+  <div class="-w">
+    <span class="title -h1 -m-h3"><span>Hands-On Care,</span> <span>One-on-One,</span> <span>Every Visit</span></span>
+    <p class="subtitle -p-h6" string-split>Our care areas aren’t broadly announced.</p>
+    <p class="caption -m" string-split>There are <span class="-h5">7</span> care areas in one clinic in North Pickering, each delivered personally and maintained with care. Your presence is intentional, shaped by your goals rather than a template. Access is considered, never rushed.</p>
+    <span class="cta-label -hp -a-to-top"><span>Visit Us</span> <span>in Pickering /</span></span>
+    <button class="-big button -p -m-m" data-book><span class="text -mm -up" string-split>Book a Visit</span></button>
+  </div>
+  <figure class="stone-2"><img string-lazy="images/home/stone-2.webp" alt=""></figure>
+</section>
+
+<!-- c-objects : reference structure -->
+<section class="c-objects" data-header-color="dark" string-enter-vp>
+  <div class="-w">
+    <div class="-gc sequence" id="objSeq">
+      <div class="object-wrapper"><div class="object-holder"><figure><img string-lazy="images/offices/1.webp" alt="Physiotherapy"></figure></div></div>
+      <div class="object-wrapper"><div class="sticky-wrapper"><div class="object-holder"><figure><img string-lazy="images/offices/2.webp" alt="Massage Therapy"></figure></div></div></div>
+      <div class="-active object-wrapper"><div class="object-holder"><figure><img string-lazy="images/offices/3.webp" alt="Pelvic Health"></figure></div></div>
+      <div class="-under object-wrapper"><div class="object-holder"><figure><img string-lazy="images/offices/5.webp" alt="Sports Rehabilitation"></figure></div></div>
+    </div>
+    <div class="sticky-container-1" string-enter-vp>
+      <span class="title -lrg">
+        <span class="mover mover-l"><span string-split>Our</span></span>
+        <span class="mover mover-r"><span string-split>Services</span></span>
+      </span>
+    </div>
+    <div class="sticky-container-2 -a-p -s-p-repeat" string-enter-vp>
+      <div class="-gc sticky">
+        <p class="tt-1 -p-hp" string-split>These services are formed within the clinic itself.</p>
+        <p class="tt-2 -p-hp" string-split>Each begins with an assessment, shaped by hands-on treatment, supervised exercise, and your goals.</p>
+        <p class="tt-3 -m" string-split>Once your plan is set, it continues with you — a personalized home program between visits.</p>
+        <div class="button-wrap -a-to-bottom">
+          <a class="button -p -m-m -big" href="#admission"><span class="text -mm -up" string-split>Explore Services</span></a>
+        </div>
+        <div class="sequesnce-nav">
+          <span class="place-name -h5 -a-to-bottom" id="objName">(V) Pelvic Health</span>
+          <nav><div class="order -h5 -a-to-top"><label></label><span><span id="objNum">1</span> <span>/4</span></span></div></nav>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- connection-figure + c-connection : reference structure -->
+<div class="connection-figure">
+  <div class="-w" data-header-color="light" string-enter-vp>
+    <figure class="-fit"><img string-lazy="images/home/people-wall.webp" alt="Hands-on treatment at Stay Well"></figure>
+  </div>
+</div>
+<div class="s-wrapper">
+<section class="c-connection">
+  <div class="-w figure-holder">
+    <span class="title -lrg" string-split string-parallax>Connection</span>
+    <span class="article -h2 -m-h4 -a-to-bottom" string-parallax>The</span>
+    <span class="label -hp"><span>Care Shown</span> <span>at Point</span> <span>of Origin.</span></span>
+  </div>
+  <div class="-w" data-header-color="dark" string-enter-vp>
+    <p class="caption c-1 -h4 -m-h5" string-split><span class="indent"></span>Places and care are not separate. Each service begins within a specific care area, shaped by its conditions, approach, and use.</p>
+    <p class="caption c-2 -h4 -m-h5" string-split>Once your visit ends, your care continues independently, carrying its point of origin — your home program — without representing it directly.</p>
+    <figure><img string-lazy="images/home/ship.webp" alt="Guided recovery exercise"></figure>
+  </div>
+</section>
+</div>
+
+<!-- c-updates : reference structure -->
+<section class="c-updates">
+  <div class="-w figure-holder">
+    <span class="title -lrg" string-split string-parallax>Updates</span>
+    <span class="subtitle -h5 -m-h6" string-parallax>Now Welcoming</span>
+    <div class="figure-sequence f-s-1" id="updSeq1">
+      <figure class="-fit" string-sequence><img string-lazy="images/home/updates/1.webp" alt=""></figure>
+      <figure class="-fit" string-sequence><img string-lazy="images/home/updates/2.webp" alt=""></figure>
+      <figure class="-fit" string-sequence><img string-lazy="images/home/updates/3.webp" alt=""></figure>
+      <figure class="-fit" string-sequence><img string-lazy="images/home/updates/4.webp" alt=""></figure>
+      <figure class="-fit" string-sequence><img string-lazy="images/home/updates/5.webp" alt=""></figure>
+      <div class="prev-icon arrow"></div>
+    </div>
+    <div class="figure-sequence f-s-2">
+      <figure class="-fit" string-sequence><img string-lazy="images/home/updates/2.webp" alt=""></figure>
+      <figure class="-fit" string-sequence><img string-lazy="images/home/updates/3.webp" alt=""></figure>
+      <figure class="-fit" string-sequence><img string-lazy="images/home/updates/4.webp" alt=""></figure>
+      <figure class="-fit" string-sequence><img string-lazy="images/home/updates/5.webp" alt=""></figure>
+      <figure class="-fit" string-sequence><img string-lazy="images/home/updates/1.webp" alt=""></figure>
+    </div>
+    <div class="figure-sequence f-s-3">
+      <figure class="-fit" string-sequence><img string-lazy="images/home/updates/3.webp" alt=""></figure>
+      <figure class="-fit" string-sequence><img string-lazy="images/home/updates/4.webp" alt=""></figure>
+      <figure class="-fit" string-sequence><img string-lazy="images/home/updates/5.webp" alt=""></figure>
+      <figure class="-fit" string-sequence><img string-lazy="images/home/updates/1.webp" alt=""></figure>
+      <figure class="-fit" string-sequence><img string-lazy="images/home/updates/2.webp" alt=""></figure>
+      <div class="next-icon arrow"></div>
+    </div>
+    <span class="update-status u-s-1 -hm -m-hp"><span string-split>Clinic news</span></span>
+    <span class="update-title u-t-1 -m -up -m-h6"><span string-split>Doors Open – November 6</span></span>
+    <p class="update-caption u-c-1 -mm -m-m"><span string-split>Stay Well has opened in Seaton, North Pickering, and is now welcoming new patients.</span></p>
+    <div class="update-button u-b-1"></div>
+    <span class="update-status u-s-2 -hm -m-hp"><span string-split>Now welcoming</span></span>
+    <span class="update-title u-t-2 -m -up -m-h6"><span string-split>New Patients – Book Today</span></span>
+    <p class="update-caption u-c-2 -mm -m-m"><span string-split>Assessments are now booking. Reach us on WhatsApp at +1 647 891 5272.</span></p>
+    <div class="update-button u-b-2"></div>
+    <span class="update-status u-s-3 -hm -m-hp"><span string-split>Your first visit</span></span>
+    <span class="update-title u-t-3 -m -up -m-h6"><span string-split>Assessments – Now Booking</span></span>
+    <p class="update-caption u-c-3 -mm -m-m"><span string-split>Your first visit is an assessment and a plan built with you. Conditions are being refined prior to use.</span></p>
+    <div class="update-button u-b-3"></div>
+    <nav class="sequence-nav -hm" id="updNav">
+      <span class="num"><span>1</span></span>
+      <span class="num -active"><span>2</span></span>
+      <span class="num"><span>3</span></span>
+      <span class="num"><span>4</span></span>
+      <span class="num"><span>5</span></span>
     </nav>
   </div>
-</header>
+</section>
 
-<!-- full-screen menu -->
-<div class="oy" id="menu" aria-hidden="true">
-  <div class="top"><span class="-mm">Menu</span><button class="close" data-close>Close</button></div>
-  <nav class="big">
-    <a href="#care"><i>01</i>Care Areas</a>
-    <a href="#how"><i>02</i>How Care Works</a>
-    <a href="#notes"><i>03</i>Clinic Notes</a>
-    <a href="#people"><i>04</i>People</a>
-    <a href="#book"><i>05</i>Book a Visit</a>
-  </nav>
-  <div class="foot"><span>2866 Shortreed Gardens, Pickering, ON L1X 0R6</span><span>WhatsApp +1 647 891 5272</span><span>staywellphysio.ca</span></div>
-</div>
-
-<!-- full-screen form -->
-<div class="oy" id="formoy" aria-hidden="true">
-  <div class="top"><span class="-mm">Book a Visit</span><button class="close" data-close>Close</button></div>
-  <form class="book" data-book-form>
-    <h2>Request a Visit</h2>
-    <div class="field"><label for="f-name">Full Name</label><input id="f-name" name="name" autocomplete="name" required></div>
-    <div class="field"><label for="f-contact">Email or Phone</label><input id="f-contact" name="contact" autocomplete="email" required></div>
-    <div class="field"><label for="f-city">City</label><input id="f-city" name="city" value="Pickering"></div>
-    <div class="field"><label for="f-ctx">General Enquiry</label><textarea id="f-ctx" name="context" placeholder="General enquiry only — please do not include symptoms, diagnoses or health card details."></textarea></div>
-    <label class="check"><input type="checkbox" required><span>I understand that visit requests are reviewed and responses may take time.</span></label>
-    <button class="submit" type="submit">Send via WhatsApp <span class="arr">→</span></button>
-    <p class="fine">This form opens WhatsApp with your message addressed to the clinic at +1 647 891 5272. Please do not send personal health information through this form.</p>
-  </form>
-</div>
-
-<main id="top">
-
-<!-- WELCOME -->
-<section class="c-welcome" data-progress data-header="light">
-  <canvas id="relief" aria-hidden="true"></canvas>
-  <div class="veil"></div>
-  <svg class="welcome-path" viewBox="0 0 1440 1080" preserveAspectRatio="none" aria-hidden="true">
-    <defs><linearGradient id="welcome-path-gradient" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#A68773"></stop><stop offset=".5" stop-color="#9FAF9B"></stop><stop offset="1" stop-color="#151415"></stop>
-    </linearGradient></defs>
-    <path fill="none" stroke="url(#welcome-path-gradient)" stroke-width="1" vector-effect="non-scaling-stroke" d="M859,0c513,94.4,377,448.9-79,595.4-424,136.3-685,299.7-263,484.6"></path>
-  </svg>
-  <div class="in">
-    <div class="kicker -mm"><span>North Pickering, Ontario</span><span>Now Open — Est. November 6, 2026</span><span>Personalized, Hands-On Care</span></div>
-    <h1>
-      <span class="rv split" style="--l-delay:0"><span>Move Better.</span></span>
-      <span class="rv split row2" style="--l-delay:.3"><span>Feel Stronger.</span></span>
-      <span class="rv split row3" style="--l-delay:.45"><span>Live Well.</span></span>
-    </h1>
-    <p class="sub fade" style="--l-delay:.6">A physiotherapy and pelvic health clinic in North Pickering — one-on-one assessment and hands-on treatment, shaped around you.</p>
-    <div class="cta-row fade" style="--l-delay:.75">
-      <span class="cta-label"><span>Care Begins</span><span>With Listening /</span></span>
-      <button class="btn-big" data-open-form><span class="dot"></span>Book a Visit</button>
-      <a class="btn-big" href="#care">Explore Care Areas</a>
-    </div>
-  </div>
-  <div class="thumbs" aria-hidden="true">
-    <figure><img src="assets/work-hands-on.jpg" alt=""></figure>
-    <figure><img src="assets/work-recovery.jpg" alt=""></figure>
+<!-- c-people : reference structure -->
+<section class="c-people" data-header-color="dark">
+  <div class="-w">
+    <span class="underlay" string-parallax></span>
+    <span class="-h4 -m-h6 title"><span>Your Care,</span> <span>Led</span> <span>by Mamta Shah, PT</span></span>
+    <span class="-lrg tt-stone">People</span>
+    <span class="window -l"></span><span class="window -mid"></span><span class="window -r"></span>
+    <div class="arch"><div class="arch-inner"><figure class="-fit"><img string-lazy="images/home/people-wall.webp" alt="Mamta Shah, PT — hands-on care"></figure></div></div>
+    <p class="-h4 -m-h6 caption" string-split>These care areas and services are shaped by a registered physiotherapist working one-on-one with every patient.</p>
+    <p class="tt-ending -p-hp -m-m" string-split>Her involvement is ongoing and personal — your care is our goal.</p>
   </div>
 </section>
 
-<!-- CARE AREAS (Places) -->
-<section class="c-places" id="care" data-progress>
-  <div class="sec-head"><span class="-mm idx">( 01 ) — Care Areas</span><span class="-mm">Seven Areas of Care</span></div>
-  <div class="grid">
-    <div class="intro">
-      <span class="rv"><span><h2>Not Everything<br>Needs a Label First</h2></span></span>
-      <p class="fade">These areas of care aren’t broadly announced. Each is offered within a specific context at the clinic, and maintained with discretion. Care is considered, not assumed — it begins with an assessment of how you move, and what you want to get back to.</p>
-      <div class="cta-row fade"><button class="btn-big" data-open-form><span class="dot"></span>Book a Visit</button></div>
-    </div>
-    <div class="stage" id="careStage">
-      <figure class="on"><img src="assets/img-hero.jpg" alt="Physiotherapist assisting a patient with an arm stretch"></figure>
-      <figure><img src="assets/img-pelvic.jpg" alt="Pelvic health physiotherapy session"></figure>
-      <figure><img src="assets/img-consult.jpg" alt="Massage therapy consultation"></figure>
-      <figure><img src="assets/img-sports.jpg" alt="Sports injury rehabilitation"></figure>
-      <figure><img src="assets/work-recovery.jpg" alt="Post-surgical rehabilitation exercise"></figure>
-      <figure><img src="assets/img-questions.jpg" alt="TMJ and headache treatment consultation"></figure>
-      <figure><img src="assets/img-core.jpg" alt="Guided core exercise for chronic pain management"></figure>
-      <div class="counter"><b id="careNow">1</b> /7</div>
-    </div>
+<!-- c-admission : reference structure -->
+<section class="c-admission" id="admission" data-header-color="dark">
+  <div class="sequence-canvas">
+    <figure class="-fit i i-1"><img string-lazy="images/offices/1.webp" alt=""></figure>
+    <figure class="-fit i i-2"><img string-lazy="images/offices/3.webp" alt=""></figure>
+    <figure class="-fit i i-2"><img string-lazy="images/offices/5.webp" alt=""></figure>
+    <figure class="-fit i-c i-1"><img string-lazy="images/offices/2.webp" alt=""></figure>
+    <figure class="-fit i-c i-2"><img string-lazy="images/offices/4.webp" alt=""></figure>
+    <figure class="-fit i-c i-2"><img string-lazy="images/offices/6.webp" alt=""></figure>
   </div>
-  <ul class="care-list" id="careList">
-    <li class="on" data-i="0"><span class="n">01</span><span class="t">Physiotherapy</span><span class="tag">Assessment &amp; Treatment</span></li>
-    <li data-i="1"><span class="n">02</span><span class="t">Pelvic Health</span><span class="tag">Private, One-on-One</span></li>
-    <li data-i="2"><span class="n">03</span><span class="t">Registered Massage Therapy</span><span class="tag">Hands-On Care</span></li>
-    <li data-i="3"><span class="n">04</span><span class="t">Sports Injury Rehabilitation</span><span class="tag">Return to Activity</span></li>
-    <li data-i="4"><span class="n">05</span><span class="t">Post-Surgical Rehabilitation</span><span class="tag">Guided Recovery</span></li>
-    <li data-i="5"><span class="n">06</span><span class="t">TMJ &amp; Headache Treatment</span><span class="tag">Jaw, Neck &amp; Head</span></li>
-    <li data-i="6"><span class="n">07</span><span class="t">Chronic Pain Management</span><span class="tag">Ongoing Support</span></li>
-  </ul>
-</section>
-
-<!-- PLACES-AFTER / OPENING -->
-<section class="c-places-after" data-progress>
-  <span class="rv"><span><h2>Now open in <em>North Pickering</em> — a new place for care, kept deliberately small.</h2></span></span>
-  <p class="fade">Stay Well opened its doors in Seaton, North Pickering on Friday, November 6, 2026. The clinic is maintained for care, not attendance — appointments are one-on-one, and every plan starts with listening.</p>
-  <div class="row fade">
-    <div class="cell"><b>Nov 6, 2026</b><span>Grand Opening</span></div>
-    <div class="cell"><b>Seaton</b><span>North Pickering</span></div>
-    <div class="cell"><b>7</b><span>Areas of Care</span></div>
-    <div class="cell"><b>1-on-1</b><span>Every Appointment</span></div>
-  </div>
-</section>
-
-<!-- HOW CARE WORKS (Objects) -->
-<section class="c-objects" id="how" data-progress>
-  <div class="sec-head"><span class="-mm idx">( 02 ) — How Care Works</span><span class="-mm">Formed at the Clinic</span></div>
-  <div class="obj-stage">
-    <figure><img id="objImg" src="assets/work-assessment.jpg" alt="Physiotherapy assessment at the clinic"></figure>
-    <div class="side">
-      <span class="cnt" id="objCnt">( I )</span>
-      <h3 id="objTitle">The Assessment</h3>
-      <p id="objText">Every plan originates here. Your movement, strength and history are assessed on site, and the shape of your care is formed from what is found — not from a template.</p>
-    </div>
-  </div>
-  <div class="obj-nav" id="objNav">
-    <button class="on" data-i="0">I — Assessment</button>
-    <button data-i="1">II — Hands-On Treatment</button>
-    <button data-i="2">III — Guided Exercise</button>
-    <button data-i="3">IV — Home Program</button>
-  </div>
-</section>
-
-<!-- CONNECTION -->
-<section class="c-connection" data-progress>
-  <div class="grid">
-    <figure><img src="assets/img-consult.jpg" alt="Physiotherapist speaking with a patient"></figure>
-    <div class="txt">
-      <span class="-mm" style="color:var(--c-red)">( 03 ) — Connection</span>
-      <h2 style="margin-top:.6em">The Plan Shown at Its Point of Origin.</h2>
-      <p>Assessment and treatment are not separate. Each plan originates within your first visit, shaped by its findings, your goals, and your daily life. Once formed, the plan travels with you — into your home program, your work, and your activity — carrying its point of origin with it.</p>
-      <div class="cta-row"><a class="btn-big" href="#book"><span class="dot"></span>Start With an Assessment</a></div>
-    </div>
-  </div>
-</section>
-
-<!-- UPDATES / CLINIC NOTES -->
-<section class="c-updates" id="notes" data-progress>
-  <div class="sec-head"><span class="-mm idx">( 04 ) — Clinic Notes</span><span class="-mm">Updates From the Clinic</span></div>
-  <ul class="up-list">
-    <li><span class="n">1</span><div><div class="k">Clinic Status</div><h3>North Pickering — Now Open</h3><p>Stay Well Physiotherapy and Pelvic Health opened in North Pickering on November 6, 2026, and is maintained on a regular cycle of one-on-one appointments.</p></div><figure><img src="assets/img-hero.jpg" alt="Treatment at Stay Well clinic"></figure></li>
-    <li><span class="n">2</span><div><div class="k">Pelvic Health</div><h3>Pelvic Health — By Appointment</h3><p>Pelvic health appointments are held one-on-one in a private setting. To ask about availability, contact the clinic on WhatsApp.</p></div><figure><img src="assets/img-pelvic.jpg" alt="Pelvic health care"></figure></li>
-    <li><span class="n">3</span><div><div class="k">Massage Therapy</div><h3>Registered Massage Therapy</h3><p>Registered Massage Therapy is offered at the clinic as part of personalized, hands-on care.</p></div><figure><img src="assets/img-consult.jpg" alt="Massage therapy consultation"></figure></li>
-    <li><span class="n">4</span><div><div class="k">Rehabilitation</div><h3>Sports &amp; Post-Surgical Rehab</h3><p>Rehabilitation after injury or surgery is guided in the clinic and continued through a personalized home program.</p></div><figure><img src="assets/img-sports.jpg" alt="Sports rehabilitation"></figure></li>
-    <li><span class="n">5</span><div><div class="k">Formation / Process</div><h3>Your Plan — Forming</h3><p>Work begins with an assessment. Conditions for your plan are refined with you before treatment starts.</p></div><figure><img src="assets/work-assessment.jpg" alt="Assessment in progress"></figure></li>
-  </ul>
-</section>
-
-<!-- PEOPLE -->
-<section class="c-people" id="people" data-progress>
-  <div class="big"><span class="rv"><span>Formed by <em>People…</em></span></span></div>
-  <figure class="wall"><img src="assets/work-hands-on.jpg" alt="Hands-on treatment at Stay Well"></figure>
-  <div class="cols">
-    <div class="a">
-      <h3>Led by a Physiotherapist</h3>
-      <p>Stay Well is led by Mamta Shah, PT — a registered physiotherapist whose practice is built on hands-on, one-on-one treatment: focused mobilization and soft-tissue release, supervised exercise, and a personalized home program for every patient.</p>
-    </div>
-    <div class="b">
-      <h3>Across Two Locations</h3>
-      <p>Stay Well in North Pickering is the sister clinic of Hands On Physiotherapy and Rehab Centre in Markham. The same approach to care — your care is the goal — is maintained across both locations, by a small group of people working across disciplines.</p>
-    </div>
-  </div>
-</section>
-
-<!-- ADMISSION / BOOK -->
-<section class="c-admission" id="book" data-progress>
-  <div class="grid">
-    <div class="intro">
-      <span class="-mm" style="color:var(--c-red)">( 05 ) — Book a Visit</span>
-      <h2 style="margin-top:.5em">Care Begins<br>With a<br>Conversation</h2>
-      <p>Send a general enquiry on WhatsApp and the clinic will respond. Visit requests are reviewed, and responses may take time. Please do not include symptoms, diagnoses, or health card details in your message.</p>
-      <p style="margin-top:1.2em">2866 Shortreed Gardens<br>Pickering, ON L1X 0R6<br><br>WhatsApp / Text<br><a href="https://wa.me/16478915272" style="color:var(--c-red)">+1 647 891 5272</a><br><br>staywellphysio.ca</p>
-    </div>
-    <form data-book-form>
-      <div class="field"><label for="b-name">Full Name</label><input id="b-name" name="name" autocomplete="name" required></div>
-      <div class="field"><label for="b-contact">Email or Phone</label><input id="b-contact" name="contact" autocomplete="email" required></div>
-      <div class="field"><label for="b-city">City</label><input id="b-city" name="city" value="Pickering"></div>
-      <div class="field"><label for="b-ctx">General Enquiry</label><textarea id="b-ctx" name="context" placeholder="General enquiry only — no health details, please."></textarea></div>
-      <label class="check"><input type="checkbox" required><span>I understand that visit requests are reviewed selectively and responses may take time.</span></label>
-      <button class="submit" type="submit">Submit Request <span class="arr">→</span></button>
-      <p class="fine">Submitting opens WhatsApp with your message addressed to Stay Well Physiotherapy and Pelvic Health.</p>
+  <div class="title"><span class="-lrg-max" string-split>Book a Visit</span></div>
+  <div class="-w">
+    <form id="bookForm" novalidate>
+      <div class="field name">
+        <label class="-hp -m-hm"><span>Your</span> <span>Name</span></label>
+        <span class="-h2 -m-h6 placeholder">Your full name</span>
+        <input class="-h2 -m-h6" type="text" name="name" autocomplete="name">
+        <div class="string-errors -mm -m-mm validation"></div>
+      </div>
+      <div class="field email">
+        <label class="-hp -m-hm"><span>Email</span> <span>Address</span></label>
+        <span class="-h2 -m-h6 placeholder">you@example.com</span>
+        <input class="-h2 -m-h6" type="email" name="email" autocomplete="email">
+        <div class="string-errors -mm -m-mm validation"></div>
+      </div>
+      <div class="field country">
+        <label class="-hp -m-hm"><span>Phone</span></label>
+        <span class="-h2 -m-h6 placeholder">+1 647 891 5272</span>
+        <input class="-h2 -m-h6" type="tel" name="phone" autocomplete="tel">
+        <div class="string-errors -mm -m-mm validation"></div>
+      </div>
+      <div class="field city">
+        <label class="-hp -m-hm"><span>City</span></label>
+        <span class="-h2 -m-h6 placeholder">Pickering</span>
+        <input class="-h2 -m-h6" type="text" name="city">
+        <div class="string-errors -mm -m-mm validation"></div>
+      </div>
+      <div class="field tta">
+        <label class="-h4 -m-hp"><span>How Can We</span> <span>Help? /</span></label>
+        <span class="-h4 -m-h6 placeholder">Tell us a little about what you need…</span>
+        <textarea class="-h4 -m-h6" name="msg" rows="2"></textarea>
+        <div class="string-errors -mm -m-mm validation"></div>
+      </div>
+      <div class="agreement checkbox-wrap -m">
+        <input type="checkbox" id="agree" name="agree">
+        <span class="checkmark"></span>
+        <label for="agree">I understand this form is for general enquiries only. Please don’t include symptoms, diagnoses, or health card details.<br><a href="#admission">Read Our Privacy Note</a></label>
+        <div class="string-errors -mm -m-m validation"></div>
+      </div>
+      <div class="button-wrap">
+        <button class="-big button -p -m-m" type="submit"><span class="text -mm -up" string-split>Send via WhatsApp</span></button>
+      </div>
     </form>
   </div>
 </section>
+
+<!-- footer : reference structure -->
+<footer class="page-footer -home" string-enter-vp>
+  <span class="underlay"></span>
+  <div class="-w block">
+    <span class="-mm no-so-me">Now Open — Nov 6</span>
+    <span class="-hp independent">Physiotherapy and pelvic health care in North Pickering, Ontario.</span>
+    <span class="-h4 -m-h6 operating"><span>Now Open in</span> <span>North</span> <span>Pickering.</span></span>
+    <nav>
+      <a class="-h0 -mid-h1 -m-h2 -nl places" href="#places" string-split>Care Areas</a>
+      <a class="-h0 -mid-h1 -m-h2 -nl objects" href="#services" string-split>Services</a>
+      <a class="-h0 -mid-h1 -m-h2 -nl about" href="#about" string-split>About</a>
+      <span class="-h0 -mid-h1 -m-h2 -nl contacts" string-split data-book>Contact</span>
+      <a class="-h0 -mid-h1 -m-h2 -nl people" href="#people" string-split>People</a>
+    </nav>
+    <span class="-m copy">© <span>2026</span></span>
+    <span class="-m expression">Stay Well Physiotherapy and Pelvic Health — now open in North Pickering.</span>
+    <a class="-m credits" href="#admission">2866 Shortreed Gardens, Pickering, ON L1X 0R6</a>
+  </div>
+  <div class="-w after">
+    <a class="-nl" href="#top"><span class="-h5 the">The</span> <span class="-h5 obsidian">Stay Well</span> <span class="-h5 assembly">Physiotherapy</span></a>
+    <span class="-m -m-lrg slash">/</span>
+    <p class="ip-1"><a href="#admission">Move Better. Live Well.</a> is the Stay Well promise — hands-on, one-on-one care.</p>
+    <p class="-m ip-2">Assessment, hands-on treatment, supervised exercise, and a personalized home program — planned around your goals, visit by visit.</p>
+    <figure><img string-lazy="images/home/stone-3.webp" alt=""></figure>
+  </div>
+  <figure class="stone-3"><img string-lazy="images/home/stone-3.webp" alt=""></figure>
+</footer>
 </main>
 
-<footer id="about">
-  <div class="cols">
-    <div class="c1">
-      <h4>Stay Well</h4>
-      <p>Stay Well Physiotherapy and Pelvic Health is a physiotherapy and pelvic health clinic coordinating personalized, hands-on care in North Pickering, Ontario.</p>
-      <p style="margin-top:1em">Move Better. Feel Stronger. Live Well.</p>
-    </div>
-    <div class="c2">
-      <h4>Visit</h4>
-      <p>2866 Shortreed Gardens<br>Pickering, ON L1X 0R6<br>North Pickering (Seaton)</p>
-      <p style="margin-top:1em"><a href="https://wa.me/16478915272">WhatsApp +1 647 891 5272</a><br>staywellphysio.ca</p>
-    </div>
-    <div class="c3">
-      <h4>Explore</h4>
-      <ul>
-        <li><a href="#care">Care Areas</a></li>
-        <li><a href="#how">How Care Works</a></li>
-        <li><a href="#notes">Clinic Notes</a></li>
-        <li><a href="#people">People</a></li>
-        <li><a href="#book">Book a Visit</a></li>
-      </ul>
+<!-- header : reference structure -->
+<header id="siteHeader">
+  <div class="-w">
+    <a class="-nl" href="#top"><span class="-h5 the">The</span> <span class="-h5 obsidian">Stay Well</span> <span class="-h5 assembly">Physiotherapy</span></a>
+    <span class="-mm">Move Better. Live Well.</span>
+    <a class="button -p -m-m -reverse places" href="#places"><span class="text -mm -up" string-split>Care Areas</span></a>
+    <span class="sep"></span>
+    <a class="button -p -m-m -reverse objects" href="#services"><span class="text -mm -up" string-split>Services</span></a>
+    <button class="-reverse request button -p -m-m" data-book><span class="text -mm -up" string-split>send request</span></button>
+    <div class="menu-wrap">
+      <button class="menu button -p -m-m" id="menuBtn"><span class="text -mm -up" string-split>Menu</span><span class="menu-icon"></span></button>
     </div>
   </div>
-  <div class="giant">STAY <em>WELL</em></div>
-  <div class="base">
-    <span>© 2026 Stay Well Physiotherapy and Pelvic Health</span>
-    <span>Operating in North Pickering, Ontario</span>
-    <span>No Social Medias — WhatsApp Only</span>
-  </div>
-</footer>
+</header>
 
-<script>
-/* ============ string progress engine (own code, after the reference system) ============ */
-const $=(s,c=document)=>c.querySelector(s), $$=(s,c=document)=>[...c.querySelectorAll(s)];
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('-inview');io.unobserve(e.target)}}),{threshold:.18});
-$$('.rv,.fade,section').forEach(el=>io.observe(el));
-function progressOf(el){const r=el.getBoundingClientRect(),vh=innerHeight;const p=(vh-r.top)/(vh+r.height);return Math.min(1,Math.max(0,p))}
-const progEls=$$('[data-progress]');
-var oi=0,lastObjClick=0;
-/* lerped custom cursor */
-const cur=$('#cursor');let mx=innerWidth/2,my=innerHeight/2,cx=mx,cy=my;
-addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY});
-(function loop(){
-  cx+=(mx-cx)*.16; cy+=(my-cy)*.16;
-  cur.style.transform=`translate(${cx}px,${cy}px) translate(-50%,-50%)`;
-  progEls.forEach(el=>{const p=progressOf(el);el.style.setProperty('--progress',p.toFixed(4));
-    if(el.id==='how' && performance.now()-lastObjClick>6000){const idx=Math.min(3,Math.floor(p*4));if(idx!==oi){oi=idx;setObj(oi)}}});
-  requestAnimationFrame(loop);
-})();
-/* ============ overlays ============ */
-const menu=$('#menu'), formoy=$('#formoy');
-function openOy(el){el.classList.add('open');el.setAttribute('aria-hidden','false');document.documentElement.classList.add('lenis-off')}
-function closeOy(el){el.classList.remove('open');el.setAttribute('aria-hidden','true');document.documentElement.classList.remove('lenis-off')}
-$$('[data-open-form]').forEach(b=>b.addEventListener('click',()=>openOy(formoy)));
-$$('[data-close]').forEach(b=>b.addEventListener('click',()=>{closeOy(menu);closeOy(formoy)}));
-$$('#menu nav a').forEach(a=>a.addEventListener('click',()=>closeOy(menu)));
-addEventListener('keydown',e=>{if(e.key==='Escape'){closeOy(menu);closeOy(formoy)}});
-/* logo click opens menu on second nav item substitute: header has no menu btn in reference mobile — add via logo long list: use People link replacement on small screens */
-if(matchMedia('(max-width:1024px)').matches){const n=document.querySelector('header nav');const b=document.createElement('button');b.textContent='Menu';b.className='-mm';b.style.cssText='letter-spacing:.08em;text-transform:uppercase;pointer-events:all';b.addEventListener('click',()=>openOy(menu));n.prepend(b)}
-/* ============ char splitter (own code, after the reference -s-char system) ============ */
-$$('.rv.split>span').forEach(line=>{
-  const text=line.textContent; line.textContent='';
-  [...text].forEach((c,i)=>{const s=document.createElement('span');s.className='ch';s.style.setProperty('--ci',i);s.textContent=c;line.appendChild(s)});
-});
-/* ============ smooth lerp scroll (own code, after the reference 'smooth' engine) ============ */
-(function(){
-  if(matchMedia('(pointer:coarse)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  let target=scrollY, current=scrollY, lastSetY=scrollY, active=true;
-  const max=()=>document.documentElement.scrollHeight-innerHeight;
-  addEventListener('wheel',e=>{
-    if(!active || menu.classList.contains('open') || formoy.classList.contains('open')) return;
-    if(e.target.closest && e.target.closest('textarea,input,select,.oy')) return;
-    e.preventDefault();
-    target=Math.min(max(),Math.max(0,target+e.deltaY));
-  },{passive:false});
-  addEventListener('scroll',()=>{ if(Math.abs(scrollY-lastSetY)>1.5){ target=scrollY; current=scrollY; lastSetY=scrollY; } },{passive:true});
-  addEventListener('keydown',e=>{ if(['ArrowDown','ArrowUp','PageDown','PageUp',' '].includes(e.key) && !(e.target.closest && e.target.closest('input,textarea,select'))){ target=scrollY; current=scrollY; } });
-  (function tick(){
-    const d=target-current;
-    if(Math.abs(d)>.05){ current+=d*.085; lastSetY=current; scrollTo(0,current); }
-    else if(current!==target){ current=target; lastSetY=current; scrollTo(0,current); }
-    requestAnimationFrame(tick);
-  })();
-  /* anchor links ride the lerp instead of jumping */
-  $$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
-    const el=document.querySelector(a.getAttribute('href')); if(!el) return;
-    e.preventDefault(); target=Math.min(max(),Math.max(0,el.getBoundingClientRect().top+scrollY-10));
-  }));
-})();
-/* ============ book forms -> WhatsApp ============ */
-$$('[data-book-form]').forEach(f=>f.addEventListener('submit',e=>{
-  e.preventDefault();
-  const d=new FormData(f);
-  const msg=`Hello Stay Well Physiotherapy and Pelvic Health, I would like to request a visit.\nName: ${d.get('name')||''}\nContact: ${d.get('contact')||''}\nCity: ${d.get('city')||''}\nGeneral enquiry: ${d.get('context')||''}`;
-  open('https://wa.me/16478915272?text='+encodeURIComponent(msg),'_blank');
-}));
-/* ============ care areas stage ============ */
-const careFigs=$$('#careStage figure'), careLis=$$('#careList li'), careNow=$('#careNow');
-function setCare(i){careFigs.forEach((f,j)=>f.classList.toggle('on',j===i));careLis.forEach((l,j)=>l.classList.toggle('on',j===i));careNow.textContent=i+1}
-careLis.forEach(li=>{li.addEventListener('mouseenter',()=>setCare(+li.dataset.i));li.addEventListener('click',()=>setCare(+li.dataset.i))});
-/* auto-advance care stage on scroll through the list */
-const cio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)setCare(+e.target.dataset.i)}),{rootMargin:'-45% 0px -45% 0px'});
-careLis.forEach(li=>cio.observe(li));
-/* ============ objects / how care works ============ */
-const steps=[
- {img:'assets/work-assessment.jpg',cnt:'( I )',t:'The Assessment',x:'Every plan originates here. Your movement, strength and history are assessed on site, and the shape of your care is formed from what is found — not from a template.'},
- {img:'assets/work-hands-on.jpg',cnt:'( II )',t:'Hands-On Treatment',x:'Treatment is hands-on and one-on-one: focused mobilization and soft-tissue release, applied by your physiotherapist — never handed off, never rushed.'},
- {img:'assets/work-recovery.jpg',cnt:'( III )',t:'Guided Exercise',x:'Supervised exercise rebuilds strength and movement in the clinic, at a pace set by your assessment and your progress.'},
- {img:'assets/img-core.jpg',cnt:'( IV )',t:'The Home Program',x:'Once formed, your plan leaves the clinic with you — a personalized home program that continues your care between visits, and is refined as you progress.'}];
-const oImg=$('#objImg'),oCnt=$('#objCnt'),oT=$('#objTitle'),oX=$('#objText'),oBtns=$$('#objNav button');
-function setObj(i){const s=steps[i];oImg.src=s.img;oCnt.textContent=s.cnt;oT.textContent=s.t;oX.textContent=s.x;oBtns.forEach((b,j)=>b.classList.toggle('on',j===i))}
-oBtns.forEach(b=>b.addEventListener('click',()=>{lastObjClick=performance.now();oi=+b.dataset.i;setObj(oi)}));
-</script>
-<script>
-/* ============ DynamicReliefLampEffect — own-code port of the traced engine ============ */
-(function(){
-const canvas=document.getElementById('relief'); if(!canvas) return;
-const gl=canvas.getContext('webgl',{alpha:false,depth:false,antialias:false,premultipliedAlpha:false});
-if(!gl){canvas.style.background='center/cover url(assets/img-hero.jpg)';return}
-const O={radius:280,rise:.25,decay:.015,spread:.32,simScale:.4,low:[.07,.07,.07],high:[.95,.07,.07],relief:18,parallax:8,amb:.08,ambA:.25,diff:2.2,spec:1.8,shin:32,texPow:.8,texMin:.3,texMax:1,minA:.35,lightH:400,lightR:600,lightI:1.5,shadow:.4};
-let W=0,H=0,mouse={x:-9999,y:-9999},scrollY=0,imgRes=[1,1],hasImg=0,imgTex=null;
-const VS=`attribute vec2 a_position;varying vec2 v_uv;void main(){v_uv=a_position*.5+.5;gl_Position=vec4(a_position,0.,1.);}`;
-const UP=`precision mediump float;varying vec2 v_uv;uniform sampler2D u_prev;uniform sampler2D u_tex;uniform vec2 u_simRes;uniform vec2 u_resolution;uniform vec2 u_imgRes;uniform vec2 u_repeat;uniform float u_scrollY;uniform vec2 u_mouse;uniform float u_radius;uniform float u_rise;uniform float u_decay;uniform float u_spread;uniform float u_texPow;uniform float u_texMin;uniform float u_texMax;
-float H(vec2 uv){return texture2D(u_prev,uv).r;} float lum(vec3 c){return dot(c,vec3(.299,.587,.114));}
-void main(){vec2 st=v_uv*u_simRes;float h=H(v_uv);vec2 tx=1./u_simRes;
-float avg=(H(v_uv+vec2(-tx.x,0.))+H(v_uv+vec2(tx.x,0.))+H(v_uv+vec2(0.,-tx.y))+H(v_uv+vec2(0.,tx.y)))*.25;
-h=mix(h,avg,clamp(u_spread,0.,1.)); h=max(h-u_decay,0.);
-float dist=distance(st,u_mouse);
-if(dist<u_radius){vec2 tuv=v_uv;float sa=u_resolution.x/u_resolution.y;float ia=u_imgRes.x/u_imgRes.y;if(sa>ia){float s=ia/sa;tuv.y=tuv.y*s+(1.-s)*.5;}else{float s=sa/ia;tuv.x=tuv.x*s+(1.-s)*.5;}
-float tb=pow(lum(texture2D(u_tex,tuv).rgb),u_texPow);float t=1.-smoothstep(0.,u_radius,dist);t=t*t*t;
-h=clamp(h+u_rise*t*mix(u_texMin,u_texMax,tb),0.,1.);}
-gl_FragColor=vec4(h,0.,0.,1.);}`;
-const RN=`precision mediump float;varying vec2 v_uv;uniform sampler2D u_height;uniform sampler2D u_tex;uniform vec2 u_resolution;uniform vec2 u_simRes;uniform vec2 u_imgRes;uniform float u_scrollY;uniform vec2 u_repeat;uniform vec3 u_low;uniform vec3 u_high;uniform float u_minA;uniform float u_relief;uniform float u_par;uniform float u_amb;uniform float u_ambA;uniform float u_diff;uniform float u_spec;uniform float u_shin;uniform vec2 u_mouse;uniform float u_lH;uniform float u_lR;uniform float u_lI;uniform float u_shadow;uniform int u_has;
-float lum(vec3 c){return dot(c,vec3(.299,.587,.114));}
-void main(){
-vec2 sp=v_uv*u_resolution;
-vec2 tuv=v_uv;float sa=u_resolution.x/u_resolution.y;float ia=u_imgRes.x/u_imgRes.y;if(sa>ia){float s=ia/sa;tuv.y=tuv.y*s+(1.-s)*.5;}else{float s=sa/ia;tuv.x=tuv.x*s+(1.-s)*.5;}
-vec3 base=u_has==1?texture2D(u_tex,tuv).rgb:vec3(.08);
-float h=texture2D(u_height,v_uv).r;
-vec2 tx=1./u_simRes;
-float hx=texture2D(u_height,v_uv+vec2(tx.x,0.)).r-h; float hy=texture2D(u_height,v_uv+vec2(0.,tx.y)).r-h;
-vec3 n=normalize(vec3(-hx*20.,-hy*20.,1.));
-vec2 txT=1./u_imgRes*3.;
-float cx=lum(texture2D(u_tex,tuv+vec2(txT.x,0.)).rgb)-lum(base); float cy=lum(texture2D(u_tex,tuv+vec2(0.,txT.y)).rgb)-lum(base);
-vec3 tn=normalize(vec3(-cx*u_relief,-cy*u_relief,1.));
-vec3 N=normalize(n+tn*(.14+.5*h));
-vec3 L=normalize(vec3((u_mouse.x-sp.x)/max(u_lR,1.),(sp.y-u_mouse.y)/max(u_lR,1.),u_lH/max(u_lR,1.)));
-float d=max(dot(N,L),0.);
-vec3 V=vec3(0.,0.,1.);vec3 Hv=normalize(L+V);float s=pow(max(dot(N,Hv),0.),u_shin);
-float md=distance(sp,u_mouse);float latt=clamp(1.-md/u_lR,0.,1.);
-float amb=mix(u_amb,u_ambA,clamp(h*2.,0.,1.));
-vec3 col=base*(.34+amb+d*u_diff*(0.35+0.65*latt)*u_lI)+s*u_spec*latt;
-col=mix(col,col*(1.-u_shadow)+vec3(.02),clamp(h*.5,0.,1.)*.35);
-vec3 relief=mix(u_low,u_high,h);
-col=mix(col,relief*max(lum(base),.12)*3.,h*.55);
-float a=mix(u_minA,1.,clamp(lum(base)*1.6+h,0.,1.));
-gl_FragColor=vec4(mix(vec3(.082,.078,.082),col,a),1.);}`;
-function sh(t,s){const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o}
-function prog(fs){const p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,VS));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(p);return p}
-const pU=prog(UP),pR=prog(RN);
-const vbo=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,vbo);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
-function bindPos(p){const l=gl.getAttribLocation(p,'a_position');gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,2,gl.FLOAT,false,0,0)}
-let simW=0,simH=0,tex=[],fbo=[],ping=0;
-function makeTargets(){tex.forEach(t=>gl.deleteTexture(t));fbo.forEach(f=>gl.deleteFramebuffer(f));tex=[];fbo=[];
- for(let i=0;i<2;i++){const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,simW,simH,0,gl.RGBA,gl.UNSIGNED_BYTE,null);const f=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,f);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,t,0);tex.push(t);fbo.push(f)}gl.bindFramebuffer(gl.FRAMEBUFFER,null)}
-function resize(){const d=Math.min(devicePixelRatio||1,1.5);W=canvas.clientWidth;H=canvas.clientHeight;canvas.width=W*d;canvas.height=H*d;simW=Math.max(2,Math.floor(canvas.width*O.simScale));simH=Math.max(2,Math.floor(canvas.height*O.simScale));makeTargets()}
-function U(p){const o={};const n=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);for(let i=0;i<n;i++){const inf=gl.getActiveUniform(p,i);o[inf.name]=gl.getUniformLocation(p,inf.name)}return o}
-const uU=U(pU),uR=U(pR);
-const img=new Image();img.src='assets/img-hero.jpg';img.onload=()=>{const c=document.createElement('canvas');const pw=1024,ph=Math.round(1024*img.height/img.width);c.width=pw;c.height=ph;c.getContext('2d').drawImage(img,0,0,pw,ph);imgRes=[pw,ph];imgTex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,imgTex);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,1);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,c);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);hasImg=1};
-addEventListener('mousemove',e=>{const r=canvas.getBoundingClientRect();mouse.x=(e.clientX-r.left)*(canvas.width/Math.max(r.width,1));mouse.y=(e.clientY-r.top)*(canvas.height/Math.max(r.height,1))});
-addEventListener('mouseleave',()=>{mouse.x=-9999;mouse.y=-9999});
-addEventListener('touchmove',e=>{if(e.touches.length){const t=e.touches[0],r=canvas.getBoundingClientRect();mouse.x=(t.clientX-r.left)*(canvas.width/Math.max(r.width,1));mouse.y=(t.clientY-r.top)*(canvas.height/Math.max(r.height,1))}},{passive:true});
-addEventListener('resize',resize);resize();
-function frame(){
- requestAnimationFrame(frame);
- if(canvas.getBoundingClientRect().bottom<0)return;
- scrollY=scrollY; const sc=window.scrollY*(canvas.height/Math.max(innerHeight,1));
- /* update pass */
- gl.bindFramebuffer(gl.FRAMEBUFFER,fbo[1-ping]);gl.viewport(0,0,simW,simH);gl.useProgram(pU);bindPos(pU);
- gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,tex[ping]);gl.uniform1i(uU.u_prev,0);
- gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,imgTex);gl.uniform1i(uU.u_tex,1);
- gl.uniform2f(uU.u_simRes,simW,simH);gl.uniform2f(uU.u_resolution,canvas.width,canvas.height);gl.uniform2f(uU.u_imgRes,imgRes[0],imgRes[1]);gl.uniform2f(uU.u_repeat,1,1);
- gl.uniform1f(uU.u_scrollY,sc);gl.uniform2f(uU.u_mouse,mouse.x*O.simScale,(canvas.height-mouse.y)*O.simScale);
- gl.uniform1f(uU.u_radius,O.radius*O.simScale*(canvas.width/1440));gl.uniform1f(uU.u_rise,O.rise);gl.uniform1f(uU.u_decay,O.decay);gl.uniform1f(uU.u_spread,O.spread);
- gl.uniform1f(uU.u_texPow,O.texPow);gl.uniform1f(uU.u_texMin,O.texMin);gl.uniform1f(uU.u_texMax,O.texMax);
- gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
- ping=1-ping;
- /* render pass */
- gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,canvas.width,canvas.height);gl.useProgram(pR);bindPos(pR);
- gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,tex[ping]);gl.uniform1i(uR.u_height,0);
- gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,imgTex);gl.uniform1i(uR.u_tex,1);
- gl.uniform2f(uR.u_resolution,canvas.width,canvas.height);gl.uniform2f(uR.u_simRes,simW,simH);gl.uniform2f(uR.u_imgRes,imgRes[0],imgRes[1]);
- gl.uniform1f(uR.u_scrollY,sc);gl.uniform2f(uR.u_repeat,1,1);gl.uniform3f(uR.u_low,O.low[0],O.low[1],O.low[2]);gl.uniform3f(uR.u_high,O.high[0],O.high[1],O.high[2]);
- gl.uniform1f(uR.u_minA,O.minA);gl.uniform1f(uR.u_relief,O.relief);gl.uniform1f(uR.u_par,O.parallax);gl.uniform1f(uR.u_amb,O.amb);gl.uniform1f(uR.u_ambA,O.ambA);
- gl.uniform1f(uR.u_diff,O.diff);gl.uniform1f(uR.u_spec,O.spec);gl.uniform1f(uR.u_shin,O.shin);
- gl.uniform2f(uR.u_mouse,mouse.x,canvas.height-mouse.y);gl.uniform1f(uR.u_lH,O.lightH);gl.uniform1f(uR.u_lR,O.lightR*(canvas.width/1440));gl.uniform1f(uR.u_lI,O.lightI);gl.uniform1f(uR.u_shadow,O.shadow);gl.uniform1i(uR.u_has,hasImg);
- gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
-}
-frame();
-})();
-</script>
+<!-- full-screen menu overlay (own implementation of the reference overlay) -->
+<div class="menu-overlay" id="menuOverlay" aria-hidden="true">
+  <nav>
+    <a href="#places">Care Areas</a>
+    <a href="#services">Services</a>
+    <a href="#people">People</a>
+    <a href="#about">About</a>
+    <a href="#admission">Book a Visit</a>
+  </nav>
+  <p class="mo-foot">Stay Well Physiotherapy and Pelvic Health<br>2866 Shortreed Gardens, Pickering, ON<br>WhatsApp +1 647 891 5272</p>
+</div>
+
+<div class="cursor" id="cursor"></div>
+</div>
+<script src="relief.js"></script>
+<script src="engine.js"></script>
 </body>
 </html>
