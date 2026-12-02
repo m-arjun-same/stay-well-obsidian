@@ -103,6 +103,14 @@
 
   /* ---------- smooth virtual scroll (traced: impulse, lerp, threshold .1) ---------- */
   var target = scrollY, current = scrollY, lastSetY = -1, force = 0, running = false, stopT = 0;
+  /* fail-safe: any engine error permanently hands scrolling back to the browser.
+     The smooth wheel is a luxury; scrolling itself must never depend on it. */
+  var hijackOff = false, progressDead = false;
+  function safeProgress(y) {
+    if (progressDead) return;
+    try { driveProgress(y); } catch (e) { progressDead = true; hijackOff = true; }
+  }
+  addEventListener('error', function () { hijackOff = true; });
   var fine = matchMedia('(pointer:fine)').matches;
   function loop() {
     var diff = target - current;
@@ -110,17 +118,19 @@
     if (Math.abs(diff) < .1 && Math.abs(force) < .1) {
       running = false; stopT = performance.now();
       if (Math.abs(diff) > .01) { current = target; lastSetY = Math.round(current); scrollTo(0, current); }
-      driveProgress(current); return;
+      safeProgress(current); return;
     }
     current += force;
     lastSetY = Math.round(current);
     scrollTo(0, current);
-    driveProgress(current);
+    safeProgress(current);
+    if (hijackOff) { running = false; return; }
     requestAnimationFrame(loop);
   }
   function kick() { if (!running) { running = true; requestAnimationFrame(loop); } }
   if (fine) {
     addEventListener('wheel', function (e) {
+      if (hijackOff) return;
       if (e.ctrlKey || document.body.classList.contains('-menu-open')) return;
       e.preventDefault();
       target = Math.min(document.body.scrollHeight - innerHeight, Math.max(0, target + e.deltaY));
@@ -129,10 +139,10 @@
     }, { passive: false });
     addEventListener('scroll', function () {
       if (running || performance.now() - stopT < 200) return;
-      if (Math.abs(scrollY - lastSetY) > 2) { target = scrollY; current = scrollY; driveProgress(scrollY); }
+      if (Math.abs(scrollY - lastSetY) > 2) { target = scrollY; current = scrollY; safeProgress(scrollY); }
     }, { passive: true });
   } else {
-    addEventListener('scroll', function () { driveProgress(scrollY); }, { passive: true });
+    addEventListener('scroll', function () { safeProgress(scrollY); }, { passive: true });
   }
   /* ---------- header state + colour ---------- */
   var header = $('#siteHeader');
@@ -255,16 +265,16 @@
         if (Math.abs(tx - gx) > .001 || Math.abs(ty - gy) > .001) requestAnimationFrame(tiltLoop);
         else tiltRun = false;
       };
-      var kick = function () { if (!tiltRun) { tiltRun = true; requestAnimationFrame(tiltLoop); } };
+      var kickTilt = function () { if (!tiltRun) { tiltRun = true; requestAnimationFrame(tiltLoop); } };
       updSec.addEventListener('pointermove', function (e) {
         var r = updSec.getBoundingClientRect();
         tx = ((e.clientX - r.left) / r.width) * 2 - 1;
         ty = ((e.clientY - r.top) / r.height) * 2 - 1;
-        kick();
+        kickTilt();
       });
-      updSec.addEventListener('pointerleave', function () { tx = 0; ty = 0; kick(); });
+      updSec.addEventListener('pointerleave', function () { tx = 0; ty = 0; kickTilt(); });
     }
   }
 
-  driveProgress(scrollY);
+  safeProgress(scrollY);
 })();
