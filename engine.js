@@ -88,6 +88,9 @@
       if (nm && nm.textContent !== names[step]) nm.textContent = names[step];
       if (nu) nu.textContent = step + 1;
       if (di && di.getAttribute('src') !== imgs[step]) di.setAttribute('src', imgs[step]);
+      $$('.how-step').forEach(function (s2, i) { s2.classList.toggle('-on', i === step); });
+      $$('#stepTiles img').forEach(function (t2, i) { t2.classList.toggle('-on', i === step); });
+      var hf = $('#howFill'); if (hf) hf.style.height = ((step + 1) * 25) + '%';
     }
     /* places sequence: scroll-sliced step inside its sticky range */
     var pc = $('.c-places .sticky-container');
